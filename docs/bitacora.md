@@ -430,3 +430,11 @@ Formato:
 - No se tocan `src/labs/`, las escenas 3D ni los archivos de Codex.
 - Validación: 170 pruebas y build correctos; revisados en el navegador el acceso, el inicio, un módulo, una clase con evaluación, «Mi cuadrilla» y el inicio de ICETEX.
 - Pendiente (Codex): sus esquemas usan #24465e y Arial; conviene alinearlos con la tinta #16232b, el acento #1d4f73 e IBM Plex Sans. En ICETEX el menú muestra el título «Módulos abiertos» sin módulos debajo.
+
+## 2026-12-01 · Claude Code · Clase paginada
+- Qué: a petición del responsable, la clase deja de ser una página larga con las cuatro partes apiladas y se recorre por páginas: video, un tema de la explicación por página, laboratorio (solo si la clase tiene práctica) y evaluación al final. Barra al pie con «Anterior», «Página N de M» y un botón «Siguiente» que dice adónde lleva («Empezar la explicación», «Siguiente tema», «Ir al laboratorio», «Ir a la evaluación»; en la última página, «Volver al módulo»). La barra de partes de arriba marca la parte actual y las ya vistas, y salta al inicio de cada parte. Las flechas ← → del teclado pasan página, salvo al elegir una respuesta. Avance libre, sin bloqueo por el laboratorio.
+- Vuelta del laboratorio: al salir de un laboratorio independiente o volver desde la preparación de electrónica, la clase abre en la página del laboratorio, no en el video.
+- Números de parte: siguen las partes que tiene la clase; en ICETEX sin práctica la evaluación es la 3, igual en la barra y en su título, y la barra ya no deja una columna vacía.
+- Archivos: `src/demo/class-pages.ts` (lista de páginas, nuevo), `src/class-pages.test.ts`, `src/template.ts` (barra de partes con botones, barra de páginas, contador de tema; se quita el índice oculto `#study-outline`), `src/main.ts` (`openReading(id,start)`, `showClassPage`), `src/essa-minimal.css`.
+- Validación: 173 pruebas y build correctos. En el navegador: «Cinco reglas» (9 páginas, laboratorio abierto y cerrado vuelve a la página 8), «Ley de Ohm» (vuelta desde la preparación a la página del laboratorio), «Crédito educativo» de ICETEX (7 páginas, sin laboratorio) y vista móvil sin desplazamiento horizontal. Sin errores en consola.
+- Pendiente: el estilo final lo ajusta el responsable a mano. El botón «atrás» del navegador sigue sin pasar páginas (no hay historial por página).

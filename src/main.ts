@@ -40,6 +40,7 @@ import { renderHome } from './demo/home';
 import { renderModules } from './demo/modules';
 import { renderModulePage } from './demo/module-page';
 import { renderEvaluation, renderVideo } from './demo/class-page';
+import { classPages, nextLabel, partStart, type ClassPage, type ClassPart } from './demo/class-pages';
 import { distributionFigure } from './demo/figuras-distribucion';
 import { operationFigure } from './demo/figuras-operacion';
 import { meteringFigure } from './demo/figuras-medida';
@@ -378,7 +379,8 @@ function openExternalLab(labId:string,contentId:string){
   labHost.open(labId,contentId).catch(error=>{console.error(error);if(currentView!=='external')return;closeExternalLab();currentView='study';toast('No se pudo abrir el laboratorio.');});
 }
 $('#external-back').onclick=()=>labHost.exit();
-function openReading(id:string){
+/** `start` opens the class on that part: returning from the electronics lab lands on the lab page, not on the video. */
+function openReading(id:string,start:ClassPart='video'){
   const content=getLearningContent(id);saveSession();showMenu();
   readingId=id;catalogueSubject=content.subjectId;currentView='study';
   $('#main-menu').hidden=true;$('#study-view').hidden=false;
@@ -389,9 +391,9 @@ function openReading(id:string){
   renderVideo($('#class-video-slot'),content.title);
   $('#study-duration').textContent=content.duration;$('#study-lab-title').textContent=content.laboratoryTitle;
   const practice=!!(content.runtimeClassId||content.labId),readingOnly=!practice&&currentClient().id==='icetex';
-  $('#study-practice').hidden=readingOnly;$<HTMLElement>('.class-steps a[href="#study-practice"]').parentElement!.hidden=readingOnly;
+  $<HTMLElement>('[data-class-part="practice"]').parentElement!.hidden=readingOnly;
   $('#study-status').textContent=content.simulator?`Simulador interactivo · ${content.duration}`:practice?`Práctica guiada en 3D · ${content.duration}`:'Laboratorio en preparación';
-  const sections=$('#study-sections'),outline=$('#study-outline');sections.replaceChildren();outline.replaceChildren();
+  const sections=$('#study-sections');sections.replaceChildren();
   content.sections.forEach((section,index)=>{
     const article=document.createElement('article');article.id=`reading-${index}`;article.className='reading-section class-reading-section';
     const number=document.createElement('span');number.className='reading-number';number.textContent=`0${index+1}`;
@@ -399,15 +401,45 @@ function openReading(id:string){
     const text=document.createElement('p');text.textContent=section.text;
     const example=document.createElement('aside');example.textContent=section.example;
     article.append(number,title,text);const drawing=electronicsDrawing(content.id,index)??conceptFigure(content.id,index)??distributionFigure(content.id,index)??operationFigure(content.id,index)??meteringFigure(content.id,index)??fundamentalsFigure(content.id,index)??financeFigure(content.id,index)??complementaryFigure(content.id,index);if(drawing)article.append(drawing);article.append(example);sections.append(article);
-    const link=document.createElement('a');link.href=`#reading-${index}`;link.textContent=section.title;outline.append(link);
   });
   const button=$<HTMLButtonElement>('#study-prepare');button.disabled=!content.runtimeClassId&&!content.labId;
   button.textContent=content.simulator?'Abrir el simulador':practice?'Ir al laboratorio':'Laboratorio en preparación';
   renderEvaluation($('#class-evaluation-slot'),content.id,currentClient().evaluationNote.subjects.includes(content.subjectId)?currentClient().evaluationNote.text:undefined);
   button.onclick=()=>{if(content.runtimeClassId)openLab('class',content.runtimeClassId);else if(content.labId)openExternalLab(content.labId,content.id);};
   $('#study-practice-description').textContent=content.runtimeClassId?'Práctica guiada en 3D con acompañamiento del guía. Incluye la preparación del espacio antes de iniciar.':content.simulator?'Simulador de decisiones. Cada error explica su consecuencia.':content.labId?'Práctica del procedimiento en 3D. Cada error registra el riesgo asociado.':'La práctica en 3D de esta clase está en preparación.';
-  window.scrollTo({top:0,behavior:'auto'});const heading=$('#study-title');heading.tabIndex=-1;heading.focus({preventScroll:true});
+  classPageList=classPages(content.sections,!readingOnly);
+  // Part numbers follow the parts this class has, so a class without lab numbers its evaluation 3, as in the step bar.
+  classPageList.map(p=>p.part).filter((part,i,all)=>all.indexOf(part)===i).forEach((part,i)=>$(classPartSection[part]).querySelector('.class-part-title span')!.textContent=String(i+1));
+  showClassPage(Math.max(0,partStart(classPageList,start)),true);
 }
+/** The class shows one page at a time (docs/bitacora.md, 2026-12-01): video, one page per reading section, lab and evaluation. */
+let classPageList:ClassPage[]=[],classPage=0;
+const classPartSection:Record<ClassPart,string>={video:'#class-video',reading:'#class-reading',practice:'#study-practice',evaluation:'#class-evaluation'};
+function showClassPage(index:number,opening=false){
+  classPage=Math.min(Math.max(index,0),classPageList.length-1);const current=classPageList[classPage];
+  for(const part of Object.keys(classPartSection) as ClassPart[])$(classPartSection[part]).hidden=current.part!==part;
+  const articles=Array.from(document.querySelectorAll<HTMLElement>('#study-sections > article'));articles.forEach((article,i)=>article.hidden=i!==current.section);
+  document.querySelectorAll<HTMLButtonElement>('[data-class-part]').forEach(button=>{
+    const part=button.dataset.classPart as ClassPart,active=part===current.part;
+    button.classList.toggle('done',!active&&classPageList.map(p=>p.part).lastIndexOf(part)>=0&&classPageList.map(p=>p.part).lastIndexOf(part)<classPage);
+    if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  });
+  $('#class-topic-count').textContent=current.part==='reading'?`Tema ${current.section!+1} de ${articles.length}`:'';
+  $('#class-page-count').textContent=`Página ${classPage+1} de ${classPageList.length}`;
+  $<HTMLButtonElement>('#class-prev').disabled=classPage===0;
+  $('#class-next').textContent=nextLabel(classPageList,classPage)??'Volver al módulo';
+  window.scrollTo({top:0,behavior:'auto'});
+  const heading=opening?$('#study-title'):current.part==='reading'?articles[current.section!].querySelector<HTMLElement>('h2')!:$(classPartSection[current.part]).querySelector<HTMLElement>('h2')!;
+  heading.tabIndex=-1;heading.focus({preventScroll:true});
+}
+$('#class-prev').onclick=()=>showClassPage(classPage-1);
+$('#class-next').onclick=()=>{if(classPage<classPageList.length-1)showClassPage(classPage+1);else $('#study-back').click();};
+document.querySelectorAll<HTMLButtonElement>('[data-class-part]').forEach(button=>button.onclick=()=>showClassPage(partStart(classPageList,button.dataset.classPart as ClassPart)));
+// Arrow keys turn pages while presenting; never while typing or choosing an answer.
+window.addEventListener('keydown',event=>{
+  if(currentView!=='study'||event.altKey||event.ctrlKey||event.metaKey||(event.target as HTMLElement).closest?.('input,textarea,select'))return;
+  if(event.key==='ArrowRight'&&classPage<classPageList.length-1)showClassPage(classPage+1);else if(event.key==='ArrowLeft'&&classPage>0)showClassPage(classPage-1);
+});
 $('#study-back').onclick=()=>{if(catalogueSubject)openSubject(catalogueSubject);else showMenu();};
 function focusSearch(){if(!catalogueSubject&&catalogueFilter==='all')catalogueFilter='modules';showMenu();$<HTMLInputElement>('#experience-search').focus();}
 $('#start-tutorial').onclick=$('#hero-welcome').onclick=$('#welcome-nav').onclick=()=>{saveSession();openLab('class',welcomeClassId);};
@@ -503,7 +535,7 @@ $('#start-simulation').onclick=()=>void startSimulation();
 $('#launch-window').onclick=()=>{if(currentView==='ready'&&!launchBusy)activateSimulation();};
 function restartClass(){if(currentView!=='ready'||mode!=='class'||launchBusy)return;sessions.delete(classSessionKey(activeClass.id));stepConfirmation.forgetClass(activeClass.id);openLab('class',activeClass.id);}
 $('#launch-restart').onclick=restartClass;
-$('#launch-back').onclick=()=>{if(mode==='class'&&readingId===activeClass.id)openReading(readingId);else showMenu();};
+$('#launch-back').onclick=()=>{if(mode==='class'&&readingId===activeClass.id)openReading(readingId,'practice');else showMenu();};
 $('#back-menu').onclick=()=>{catalogueFilter='all';$<HTMLInputElement>('#experience-search').value='';showMenu();};
 $('.brand').onclick=event=>{event.preventDefault();navigateCatalogue('all');};
 xrRuntime=new QuestRuntime(scene,camera,{

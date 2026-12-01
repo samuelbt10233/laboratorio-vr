@@ -305,12 +305,32 @@ html body .class-header #study-description{font-size:17px;line-height:1.55;color
 html body .class-meta{display:flex;gap:16px;margin:12px 0 0;font-size:14px;color:var(--m-muted)}
 html body .class-meta span+span::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--m-line);margin:0 12px 3px 0;vertical-align:middle}
 html body .class-steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 40px;padding:0;border:1px solid var(--m-line);border-radius:8px;background:var(--m-surface);overflow:hidden}
+html body .class-steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 html body .class-steps li{counter-increment:step}
 html body .class-steps li+li{border-left:1px solid var(--m-line)}
-html body .class-steps a{display:flex;gap:10px;align-items:center;padding:14px 16px;color:var(--m-ink);text-decoration:none;font-size:15px;font-weight:500}
-html body .class-steps a::before{content:counter(step);display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--m-accent-soft);color:var(--m-accent);font-size:13px;font-weight:600}
-html body .class-steps a:hover{background:var(--m-accent-soft)}
-html body .class-part{margin:0 0 48px;scroll-margin-top:24px}
+html body .class-steps button{display:flex;gap:10px;align-items:center;width:100%;height:100%;padding:14px 16px;background:none;border:0;color:var(--m-muted);font:500 15px var(--m-font);text-align:left;cursor:pointer;position:relative}
+html body .class-steps button::before{content:counter(step);display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--m-accent-soft);color:var(--m-accent);font-size:13px;font-weight:600}
+html body .class-steps button:hover{background:var(--m-accent-soft);color:var(--m-ink)}
+html body .class-steps button[aria-current="step"]{color:var(--m-ink);font-weight:600;background:var(--m-accent-soft)}
+html body .class-steps button[aria-current="step"]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--m-accent)}
+html body .class-steps button[aria-current="step"]::before{background:var(--m-accent);color:#fff}
+html body .class-steps button.done::before{content:'✓';background:var(--m-ok-soft);color:var(--m-ok)}
+/* One page at a time: only the current part, and within the explanation only the current topic */
+html body .class-page [hidden]{display:none!important}
+html body .class-part-title small{margin-left:auto;font-size:14px;font-weight:500;color:var(--m-muted)}
+html body .class-part:not([hidden]),html body .class-reading-section:not([hidden]){animation:class-page-in .22s ease-out}
+@keyframes class-page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html body .class-part:not([hidden]),html body .class-reading-section:not([hidden]){animation:none}}
+html body .class-pager{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 0;padding:14px 0;background:var(--m-page);border-top:1px solid var(--m-line)}
+html body .class-pager button{border-radius:6px;padding:12px 22px;font:600 15px var(--m-font);cursor:pointer}
+html body #class-prev{background:var(--m-surface);color:var(--m-ink);border:1px solid var(--m-line)}
+html body #class-prev:hover:not(:disabled){border-color:var(--m-accent);color:var(--m-accent)}
+html body #class-prev:disabled{opacity:.45;cursor:default}
+html body #class-next{background:var(--m-accent);color:#fff;border:1px solid var(--m-accent)}
+html body #class-next::after{content:' →'}
+html body #class-next:hover{background:var(--m-accent-hover)}
+html body #class-page-count{font-size:14px;color:var(--m-muted);font-variant-numeric:tabular-nums}
+html body .class-part{margin:0 0 24px;scroll-margin-top:24px;min-height:52vh}
 html body .class-part-title{display:flex;gap:12px;align-items:center;font-size:24px;font-weight:600;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--m-ink)}
 html body .class-part-title span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--m-accent);color:#fff;font-size:15px}
 html body .class-part-intro{font-size:15px;color:var(--m-muted);margin:-6px 0 18px}
@@ -321,10 +341,11 @@ html body .class-video-frame path{fill:var(--m-signal)}
 html body .class-video-frame strong{font-size:20px;font-weight:600}
 html body .class-video-frame span{font-size:14px;color:rgba(255,255,255,.75)}
 html body .class-outline{display:none}
-html body #study-sections{background:var(--m-surface);border:1px solid var(--m-line);border-radius:10px;padding:8px 32px}
+html body #study-sections{background:var(--m-surface);border:1px solid var(--m-line);border-radius:10px;padding:16px 40px 24px}
 html body .class-reading-section{padding:24px 0;margin:0;border-bottom:1px solid var(--m-line);scroll-margin-top:24px}
 html body .class-reading-section:last-child{border-bottom:0}
-html body .class-reading-section h2{font-size:20px;margin:0 0 10px;color:var(--m-ink)}
+html body .class-reading-section{border-bottom:0}
+html body .class-reading-section h2{font-size:24px;margin:0 0 14px;color:var(--m-ink)}
 html body .class-reading-section figure,html body .class-reading-section svg{max-width:100%}
 html body .class-lab{display:flex;gap:24px;align-items:center;justify-content:space-between;background:var(--m-surface);border:1px solid var(--m-line);border-left:4px solid var(--m-signal);border-radius:10px;padding:24px 28px}
 html body .class-lab h3{font-size:20px;font-weight:600;margin:0}
@@ -356,10 +377,13 @@ html body .class-eval-empty{background:var(--m-surface);border:1px dashed var(--
   html body .class-page{padding-top:20px}
   html body .class-wrap{padding:0 16px}
   html body .class-header h1{font-size:26px}
-  html body .class-steps{grid-template-columns:1fr 1fr}
+  html body .class-steps{grid-template-columns:1fr 1fr;grid-auto-flow:row}
   html body .class-steps li:nth-child(3){border-left:0}
   html body .class-steps li:nth-child(n+3){border-top:1px solid var(--m-line)}
-  html body .class-steps a{padding:12px;font-size:14px}
+  html body .class-steps button{padding:12px;font-size:14px}
+  html body .class-pager{gap:10px}
+  html body .class-pager button{padding:11px 14px;font-size:14px}
+  html body #class-page-count{font-size:12.5px;text-align:center}
   html body #study-sections{padding:4px 18px}
   html body .class-lab{flex-direction:column;align-items:stretch;padding:20px}
   html body .class-eval{padding:4px 18px 20px}

@@ -52,11 +52,11 @@ export const layout = `
   <div class="class-wrap">
     <nav class="class-crumbs" aria-label="Ubicación"><button id="study-back" type="button"><span id="study-subject"></span></button><span aria-hidden="true">/</span><span>Clase</span></nav>
     <div class="class-header"><h1 id="study-title"></h1><p id="study-description"></p><p class="class-meta"><span id="study-duration"></span><span id="study-section-count"></span></p></div>
-    <ol class="class-steps" aria-label="Partes de la clase"><li><a href="#class-video">Video</a></li><li><a href="#class-reading">Explicación</a></li><li><a href="#study-practice">Laboratorio</a></li><li><a href="#class-evaluation">Evaluación</a></li></ol>
+    <ol class="class-steps" aria-label="Partes de la clase"><li><button type="button" data-class-part="video">Video</button></li><li><button type="button" data-class-part="reading">Explicación</button></li><li><button type="button" data-class-part="practice">Laboratorio</button></li><li><button type="button" data-class-part="evaluation">Evaluación</button></li></ol>
     <section id="class-video" class="class-part"><h2 class="class-part-title"><span>1</span>Video del tema</h2><div id="class-video-slot"></div></section>
-    <section id="class-reading" class="class-part"><h2 class="class-part-title"><span>2</span>Explicación</h2><nav id="study-outline" class="class-outline" aria-label="Contenido de la explicación"></nav><div id="study-sections"></div></section>
+    <section id="class-reading" class="class-part"><h2 class="class-part-title"><span>2</span>Explicación<small id="class-topic-count"></small></h2><div id="study-sections"></div></section>
     <section id="study-practice" class="class-part"><h2 class="class-part-title"><span>3</span>Laboratorio</h2><div class="class-lab"><div><h3 id="study-lab-title"></h3><p id="study-practice-description"></p><small id="study-status"></small></div><button id="study-prepare" type="button"></button></div></section>
-    <section id="class-evaluation" class="class-part"><h2 class="class-part-title"><span>4</span>Evaluación</h2><p class="class-part-intro">Verificación de conocimientos. Criterio de aprobación: todas las respuestas correctas.</p><div id="class-evaluation-slot"></div></section>
+    <section id="class-evaluation" class="class-part"><h2 class="class-part-title"><span>4</span>Evaluación</h2><p class="class-part-intro">Verificación de conocimientos. Criterio de aprobación: todas las respuestas correctas.</p><div id="class-evaluation-slot"></div></section><nav class="class-pager" aria-label="Páginas de la clase"><button id="class-prev" type="button">Anterior</button><span id="class-page-count" aria-live="polite"></span><button id="class-next" type="button"></button></nav>
   </div>
 </main>
 <main id="external-lab" hidden><button id="external-back">← Volver al contenido</button><div id="external-lab-host"></div></main>

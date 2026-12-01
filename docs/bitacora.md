@@ -438,3 +438,9 @@ Formato:
 - Archivos: `src/demo/class-pages.ts` (lista de páginas, nuevo), `src/class-pages.test.ts`, `src/template.ts` (barra de partes con botones, barra de páginas, contador de tema; se quita el índice oculto `#study-outline`), `src/main.ts` (`openReading(id,start)`, `showClassPage`), `src/essa-minimal.css`.
 - Validación: 173 pruebas y build correctos. En el navegador: «Cinco reglas» (9 páginas, laboratorio abierto y cerrado vuelve a la página 8), «Ley de Ohm» (vuelta desde la preparación a la página del laboratorio), «Crédito educativo» de ICETEX (7 páginas, sin laboratorio) y vista móvil sin desplazamiento horizontal. Sin errores en consola.
 - Pendiente: el estilo final lo ajusta el responsable a mano. El botón «atrás» del navegador sigue sin pasar páginas (no hay historial por página).
+
+## 2026-12-01 · Claude Code · Clase centrada en pantallas anchas
+- Qué: a petición del responsable, la página de clase se centra en el área de contenido cuando la pantalla es ancha; antes quedaba pegada al menú lateral (en 2560 px dejaba 1.320 px libres a la derecha). Mantiene su ancho máximo de 1008 px para que la lectura no se estire.
+- Archivos: `src/essa-minimal.css` (`.class-wrap` pasa de `margin:0` a `margin:0 auto`).
+- Validación: 173 pruebas y build correctos. Medido en 2560 y 1920 px: la clase queda centrada; acceso, inicio, módulos, módulo, «Mi cuadrilla», preparación de electrónica y laboratorio ya estaban centrados y no cambian.
+- Pendiente: nada.

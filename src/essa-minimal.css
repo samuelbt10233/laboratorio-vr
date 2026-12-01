@@ -295,7 +295,7 @@ html body .class-row-chevron{flex:none;width:16px;height:16px;fill:none;stroke:v
 html body #main-menu.module-view .catalogue-path{width:auto;margin-left:0;margin-right:0}
 /* Class page: video, explanation, lab and evaluation in that order */
 html body .class-page{background:var(--m-page);color:var(--m-ink);font-family:var(--m-font);padding:32px 0 72px}
-html body .class-wrap{max-width:1008px;margin:0;padding:0 48px}
+html body .class-wrap{max-width:1008px;margin:0 auto;padding:0 48px}
 html body .class-crumbs{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--m-muted)}
 html body .class-crumbs #study-back{background:none;border:0;padding:0;font:inherit;color:var(--m-accent);cursor:pointer}
 html body .class-crumbs #study-back:hover{text-decoration:underline}

@@ -1,4 +1,9 @@
 import { renderSupervisor } from './demo/supervisor';
+import { renderCompetencias } from './demo/competencias';
+import { renderPanelEmpresa } from './demo/panel-empresa';
+import { renderSeleccion } from './demo/seleccion';
+import { renderIntroduccion } from './demo/introduccion';
+import { renderEquipo } from './demo/equipo';
 import { mountDemoEntry } from './demo/entry';
 import { electronicsDrawing } from './content/electronics-drawings';
 import './content/electronics-drawings.css';
@@ -19,7 +24,6 @@ import { labModules } from './labs/registry';
 import './labs/labs.css';
 import { preset, solve, validate, terminal, connect, type Circuit, type Part } from './circuit';
 import './style.css';
-import './atlas-theme.css';
 import { Narrator, type NarrationState } from './narration';
 import { classes, getClass } from './lessons';
 import { createStepCircuit, diagnoseHint, recordAppAction, pendingGoal, SessionStore, classSessionKey } from './class-engine';
@@ -27,8 +31,7 @@ import { layout } from './template';
 import { CircuitCharts } from './circuit-charts';
 import { SpatialControls } from './spatial-controls';
 import './spatial-layout.css';
-import './subjects-theme.css';
-import './workspace-theme.css';
+import './portal-base.css';
 import { moveWithinLab, movementKeys } from './navigation';
 import { wireCurrents } from './wire-flow';
 import { CurrentAnimation } from './current-animation';
@@ -46,8 +49,6 @@ import { distributionFigure } from './demo/figuras-distribucion';
 import { operationFigure } from './demo/figuras-operacion';
 import { meteringFigure } from './demo/figuras-medida';
 import { fundamentalsFigure } from './demo/figuras-fundamentos';
-import { financeFigure } from './demo/figuras-finanzas';
-import { complementaryFigure } from './demo/figuras-complementaria';
 import { currentClient } from './demo/cliente';
 import { myModules, openModules } from './demo/asignaciones';
 
@@ -314,7 +315,7 @@ $('#load').onclick=()=>{try{const raw=localStorage.getItem('umbral-circuit-v1');
 const sessions=new SessionStore();
 function sessionKey(){return mode==='class'?classSessionKey(activeClass.id):'free';}
 function saveSession(){if(currentView==='lab')sessions.save(sessionKey(),{circuit,selected,step,seen:[...inspectedParts],completed});}
-type CatalogueFilter='all'|'recent'|'modules'|'crew';
+type CatalogueFilter='all'|'recent'|'modules'|'crew'|'competencias'|'panel'|'seleccion'|'intro'|'equipo';
 let catalogueFilter:CatalogueFilter='all';
 let entryFilter:'all'|'class'|'free'='all';
 let catalogueSubject:string|null=null;
@@ -324,6 +325,7 @@ function entryVisited(entry:SubjectEntry):boolean{
   return !entry.planned&&sessions.has(entry.classId?classSessionKey(entry.classId):'free');
 }
 function renderCatalogue(){
+  if(app.dataset.demoRole==='talento'&&!catalogueSubject&&!['panel','competencias','seleccion'].includes(catalogueFilter))catalogueFilter='panel';
   const query=normalise($<HTMLInputElement>('#experience-search').value.trim());
   const subject=catalogueSubject?getSubject(catalogueSubject):null;
   const searchable=catalogueSubject||!query?subjectEntries(catalogueSubject):[...subjectEntries(null),...subjectEntries(null).flatMap(s=>subjectEntries(s.subjectId))];
@@ -362,6 +364,21 @@ function renderCatalogue(){
   $('#catalogue-description').textContent=subject?'Empieza por la lectura; la práctica está al final.':'';
   $('#catalogue-path').hidden=!subject;$('#catalogue-lab-name').textContent=subject?.title??'';
   $('#getting-started').hidden=!!subject||catalogueFilter!=='all'||!!query;
+  const role=app.dataset.demoRole,seesCompetencias=role==='supervisora'||role==='talento';
+  const forRoles:Record<string,string[]>={panel:['talento'],seleccion:['talento'],intro:['tecnico','supervisora'],equipo:['supervisora']};
+  const company=!catalogueSubject&&!!forRoles[catalogueFilter]?.includes(role??'');
+  for(const key of Object.keys(forRoles))$('#main-menu').classList.toggle(`${key}-on`,company&&catalogueFilter===key);$('#empresa-dashboard').hidden=!company;
+  $('#panel-nav').hidden=role!=='talento';$('#sel-nav').hidden=role!=='talento';$('#intro-nav').hidden=role!=='tecnico'&&role!=='supervisora';$('#team-nav').hidden=role!=='supervisora';
+  if(company){
+    const host=$('#empresa-dashboard');
+    if(catalogueFilter==='panel')renderPanelEmpresa(host,{openSelection:()=>navigateCatalogue('seleccion'),openMap:()=>navigateCatalogue('competencias')});
+    else if(catalogueFilter==='seleccion')renderSeleccion(host);
+    else if(catalogueFilter==='intro')renderIntroduccion(host);
+    else renderEquipo(host,{exit:()=>navigateCatalogue('all')});
+    $('#header-context').textContent={panel:'Resumen',seleccion:'Selección',intro:'Introducción a la electricidad',equipo:'Laboratorio en equipo · Concepto'}[catalogueFilter as 'panel'];
+  }
+  const comp=!subject&&catalogueFilter==='competencias'&&seesCompetencias;
+  $('#main-menu').classList.toggle('comp-on',comp);$('#competencias-dashboard').hidden=!comp;$('#comp-nav').hidden=!seesCompetencias;if(comp){renderCompetencias($('#competencias-dashboard'));$('#header-context').textContent='Mapa de competencias';}
   const crew=!subject&&catalogueFilter==='crew'&&app.dataset.demoRole==='supervisora';
   $('#main-menu').classList.toggle('crew-on',crew);$('#crew-dashboard').hidden=!crew;$('#crew-nav').hidden=app.dataset.demoRole!=='supervisora';if(crew){renderSupervisor($('#crew-dashboard'));$('#header-context').textContent='Mi cuadrilla';}
   const home=!subject&&catalogueFilter==='all'&&!query;$('#main-menu').classList.toggle('home-on',home);if(home)renderHome($('#home-dashboard'),{openSubject,openReading,openModules:()=>navigateCatalogue('modules')},app.dataset.demoRole);
@@ -392,8 +409,8 @@ function openReading(id:string,start:ClassPart='video'){
   $('#study-section-count').textContent=`${content.sections.length} ${content.sections.length===1?'apartado':'apartados'} de lectura`;
   renderVideo($('#class-video-slot'),content.title);
   $('#study-duration').textContent=content.duration;$('#study-lab-title').textContent=content.laboratoryTitle;
-  const practice=!!(content.runtimeClassId||content.labId),readingOnly=!practice&&currentClient().id==='icetex';
-  $<HTMLElement>('[data-class-part="practice"]').parentElement!.hidden=readingOnly;
+  const practice=!!(content.runtimeClassId||content.labId);
+  $<HTMLElement>('[data-class-part="practice"]').parentElement!.hidden=false;
   $('#study-status').textContent=content.simulator?`Simulador interactivo · ${content.duration}`:practice?`Práctica guiada en 3D · ${content.duration}`:'Laboratorio en preparación';
   const sections=$('#study-sections');sections.replaceChildren();
   content.sections.forEach((section,index)=>{
@@ -402,14 +419,14 @@ function openReading(id:string,start:ClassPart='video'){
     const title=document.createElement('h2');title.textContent=section.title;
     const text=document.createElement('p');text.textContent=section.text;
     const example=document.createElement('aside');example.textContent=section.example;
-    article.append(number,title,text);const drawing=electronicsDrawing(content.id,index)??conceptFigure(content.id,index)??distributionFigure(content.id,index)??operationFigure(content.id,index)??meteringFigure(content.id,index)??fundamentalsFigure(content.id,index)??financeFigure(content.id,index)??complementaryFigure(content.id,index);if(drawing)article.append(drawing);article.append(example);sections.append(article);
+    article.append(number,title,text);const drawing=electronicsDrawing(content.id,index)??conceptFigure(content.id,index)??distributionFigure(content.id,index)??operationFigure(content.id,index)??meteringFigure(content.id,index)??fundamentalsFigure(content.id,index);if(drawing)article.append(drawing);article.append(example);sections.append(article);
   });
   const button=$<HTMLButtonElement>('#study-prepare');button.disabled=!content.runtimeClassId&&!content.labId;
   button.textContent=content.simulator?'Abrir el simulador':practice?'Ir al laboratorio':'Laboratorio en preparación';
   renderEvaluation($('#class-evaluation-slot'),content.id,currentClient().evaluationNote.subjects.includes(content.subjectId)?currentClient().evaluationNote.text:undefined);
   button.onclick=()=>{if(content.runtimeClassId)openLab('class',content.runtimeClassId);else if(content.labId)openExternalLab(content.labId,content.id);};
   $('#study-practice-description').textContent=content.runtimeClassId?'Práctica guiada en 3D con acompañamiento del guía. Incluye la preparación del espacio antes de iniciar.':content.simulator?'Simulador de decisiones. Cada error explica su consecuencia.':content.labId?'Práctica del procedimiento en 3D. Cada error registra el riesgo asociado.':'La práctica en 3D de esta clase está en preparación.';
-  classPageList=classPages(content.sections,!readingOnly);
+  classPageList=classPages(content.sections,true);
   // Part numbers follow the parts this class has, so a class without lab numbers its evaluation 3, as in the step bar.
   classPageList.map(p=>p.part).filter((part,i,all)=>all.indexOf(part)===i).forEach((part,i)=>$(classPartSection[part]).querySelector('.class-part-title span')!.textContent=String(i+1));
   showClassPage(Math.max(0,partStart(classPageList,start)),true);
@@ -428,6 +445,7 @@ function showClassPage(index:number,opening=false){
   });
   $('#class-topic-count').textContent=current.part==='reading'?`Tema ${current.section!+1} de ${articles.length}`:'';
   $('#class-page-count').textContent=`Página ${classPage+1} de ${classPageList.length}`;
+  $('#class-dots').replaceChildren(...classPageList.map((_,i)=>{const dot=document.createElement('span');if(i===classPage)dot.className='is-current';else if(i<classPage)dot.className='is-seen';return dot;}));
   $<HTMLButtonElement>('#class-prev').disabled=classPage===0;
   $('#class-next').textContent=nextLabel(classPageList,classPage)??'Volver al módulo';
   window.scrollTo({top:0,behavior:'auto'});
@@ -553,7 +571,7 @@ xrRuntime=new QuestRuntime(scene,camera,{
 });
 $('#quest-preview').onclick=()=>xrRuntime?.togglePreview();
 void xrRuntime.initialize($<HTMLButtonElement>('#enter-vr'),$('#xr-status')).finally(()=>{presentationReady=true;updateLaunchButton();});
-mountDemoEntry(app,()=>navigateCatalogue('all'));
+mountDemoEntry(app,()=>navigateCatalogue(app.dataset.demoRole==='talento'?'panel':'all'));
 rebuild();showMenu();engine.runRenderLoop(()=>{
   if(currentView!=='lab'){if(currentView==='ready'&&xrRuntime?.isImmersive())scene.render();return;}
   if(document.activeElement!==canvas||spatialControls.isEditing())navigationKeys.clear();

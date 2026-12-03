@@ -478,3 +478,8 @@ Formato:
 - Archivos: `src/essa-minimal.css` (bloques `@media (min-width:1100px)` y `1200px` al final, y las reglas `.has-poster`).
 - Validación: revisado a 1024, 1440, 1920 y 2560 px (video, explicación con y sin esquema, evaluación). Debajo de 1100 px nada cambia.
 - Pendiente: no se tocaron la página del laboratorio ni la del módulo; la barra flotante de páginas puede tapar el final de un tema largo hasta que se desplaza.
+
+## 2026-12-03 · Claude Code · Póster del video más oscuro
+- Qué: a petición del responsable, la imagen del instructor lleva encima una capa negra uniforme al 20 % (`linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))` sobre la foto en `.class-video-frame.has-poster`, `src/essa-minimal.css`), como un rectángulo negro translúcido. Para que el pie del título siga leyéndose sobre la pared más oscura, pasa del gris suave al color de texto normal.
+- Validación: revisado en el navegador; pruebas y build correctos.
+- Pendiente: si se quiere más o menos oscuro, es el valor `.2` de esa regla.

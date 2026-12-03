@@ -44,10 +44,10 @@ export const lab:LabModule={
     const director=createDirector(camera,(focus,fStop)=>finish.focus(focus,fStop));
     host.classList.toggle('cine',cine);
     /** P saves the current frame at 3840x2160, with the same finish as the video: the stills for the brochure. */
-    const capture=()=>{engine.setSize(3840,2160);scene.render();canvas.toBlob(blob=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`cinco-reglas-${Date.now()}.png`;a.click();URL.revokeObjectURL(a.href);}engine.resize();});};
+    const capture=async()=>{engine.setSize(3840,2160);await scene.whenReadyAsync();for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r));canvas.toBlob(blob=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`cinco-reglas-${Date.now()}.png`;a.click();URL.revokeObjectURL(a.href);}engine.resize();});};
     // The floating names help while practising but clutter a still: hidden in captures, L shows or hides them, A fires the arc for a take without making a mistake.
     const labels=scene.meshes.filter(m=>m.name.startsWith('label '));let showLabels=!still;labels.forEach(m=>m.setEnabled(showLabels));
-    const shotKey=(e:KeyboardEvent)=>{if(!cine||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p')capture();else if(k==='a'){view.arc();flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');}else if(k==='l'){showLabels=!showLabels;labels.forEach(m=>m.setEnabled(showLabels));}else director.go(e.key,3.5);};
+    const shotKey=(e:KeyboardEvent)=>{if(!cine||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p')void capture();else if(k==='a'){view.arc();flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');}else if(k==='l'){showLabels=!showLabels;labels.forEach(m=>m.setEnabled(showLabels));}else director.go(e.key,3.5);};
     if(cine){camera.lowerRadiusLimit=1.5;camera.upperRadiusLimit=40;camera.lowerBetaLimit=.2;camera.upperBetaLimit=Math.PI/2+.1;camera.lowerAlphaLimit=null;camera.upperAlphaLimit=null;window.addEventListener('keydown',shotKey);director.go(still||'general',0);}
     let state:RuleState=startProcedure(),message=START_MESSAGE,hint=false,disposed=false,started=performance.now(),summary:string|null=null;
     const refresh=()=>{view.update(state,message,hint,summary);drawPanel();sound.setLive(!state.done.includes('abrir'));};

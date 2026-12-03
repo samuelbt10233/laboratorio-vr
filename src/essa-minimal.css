@@ -116,7 +116,7 @@ html body .app-topbar{height:60px;min-height:60px}
 html body .topbar-context{font-size:14px}
 
 /* Start page. */
-html body #main-menu.menu-page{max-width:1240px;margin:0 auto;padding:8px 48px 72px}
+html body #main-menu.menu-page{max-width:1560px;margin:0 auto;padding:8px 48px 72px}
 html body #main-menu.home-on .menu-hero{max-width:none;text-align:center;padding:64px 0 0}
 html body #main-menu.home-on .menu-hero-copy{max-width:none;text-align:center}
 html body #main-menu.home-on .menu-kicker{display:inline-block;margin:0 0 22px;padding:8px 16px;border:1px solid var(--m-line);border-radius:999px;background:var(--m-surface);font-size:15px;font-weight:500;color:var(--m-ink)}
@@ -534,3 +534,31 @@ html body .atlas-header .nav-soon{margin-left:auto;padding:2px 7px;border-radius
 /* Reading example box and section titles: what the retired legacy sheets used to give them (F8). */
 html body .class-reading-section h2{line-height:1.25}
 html body .class-reading-section aside{margin:20px 0 0;padding:16px 20px;border-radius:0 12px 12px 0;font-size:17px;line-height:1.55;color:var(--m-text)}
+
+/* Home layout by the width it really has (container queries): wide screens use the space, narrow ones stack. */
+html body #main-menu.home-on .home-dashboard{max-width:1440px;container-type:inline-size;container-name:home}
+html body .hm-widgets{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html body .hm-widget{min-height:190px;padding:22px}
+html body .hm-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin-top:40px;align-items:start}
+html body .hm-col,html body .hm-col+.hm-col{flex:none}
+html body .hm-head h1{font-size:38px}
+@container home (min-width:1200px){
+  html body .hm-widgets{gap:24px}
+  html body .hm-widget{min-height:210px}
+  html body .hm-cols{gap:40px}
+  html body .hm-ring{width:92px;height:92px}
+}
+@container home (max-width:999px){
+  html body .hm-cols{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@container home (max-width:759px){
+  html body .hm-widgets{grid-template-columns:minmax(0,1fr);gap:16px}
+  html body .hm-widget{min-height:0}
+  html body .hm-practice{min-height:200px}
+  html body .hm-progress{gap:18px}
+  html body .hm-head{align-items:flex-start}
+  html body .hm-head h1{font-size:30px}
+  html body .hm-cap{width:100%}
+}
+/* Module cards: as many columns as fit, one when narrow. */
+html body .modules-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}

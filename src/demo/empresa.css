@@ -1,7 +1,7 @@
 /* Company screens for Desarrollo del talento: summary panel and candidate selection. */
 html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>.menu-hero,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>.getting-started,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>.home-help,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>footer,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) .catalogue-search-frame,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) .experience-catalogue,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) :is(#home-dashboard,#modules-dashboard,#module-dashboard,#crew-dashboard,#competencias-dashboard){display:none!important}
 html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) .catalogue-band{padding-top:16px!important}
-html body .empresa-dashboard{width:100%;max-width:1240px;margin:0 auto;padding-bottom:30px}
+html body .empresa-dashboard{width:100%;max-width:1440px;margin:0 auto;padding-bottom:30px}
 html body .empresa-dashboard[hidden]{display:none!important}
 html body .em-head{margin:18px 0 0;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
 html body .em-kicker{font-size:15px;font-weight:600;color:var(--m-muted);text-transform:uppercase;letter-spacing:.02em}

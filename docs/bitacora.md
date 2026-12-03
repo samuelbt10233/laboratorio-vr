@@ -444,3 +444,11 @@ Formato:
 - Archivos: `src/essa-minimal.css` (`.class-wrap` pasa de `margin:0` a `margin:0 auto`).
 - Validación: 173 pruebas y build correctos. Medido en 2560 y 1920 px: la clase queda centrada; acceso, inicio, módulos, módulo, «Mi cuadrilla», preparación de electrónica y laboratorio ya estaban centrados y no cambian.
 - Pendiente: nada.
+
+## 2026-12-03 · Claude Code · Rediseño F0: retirada de ICETEX
+- Qué: primera fase de `docs/diseno/guia-implementacion.md`. El responsable decidió (D2) que ICETEX finaliza, así que se retira todo su soporte y la demo vuelve a ser solo la de ESSA.
+- Retirado: módulos `finanzas` y `complementaria` (contenidos, evaluaciones, figuras y los SVG de presupuesto, crédito y fraudes), simulador `src/labs/presupuesto/` y su línea en `labs/registry.ts`, `demo/graduate.ts`, el perfil de Valentina Ríos, el bloque «Administrador · Cliente de la demo» del acceso (`entry.ts`, `entry.css`), `clientId`/`clientUrl` y el parámetro `?cliente=` (ahora se ignora), las fechas de `asignaciones.ts`, las entradas de `subjects.ts` y las pruebas `icetex-plan.test.ts` y `presupuesto-procedure.test.ts`.
+- `cliente.ts` queda con un único cliente (ESSA) y `currentClient()`; en `main.ts` la clase siempre muestra la parte de práctica.
+- Se deja `LearningContent.simulator` y sus textos en `main.ts`: ya no lo usa ningún contenido, pero la guía no lo incluye en la retirada.
+- Validación: 159 pruebas y build correctos; `grep -ri "icetex|finanzas|complementaria|presupuesto|valentina r" src public` sin resultados. En el navegador (puerto 5200), con `?cliente=icetex` el acceso solo ofrece a Andrés y Laura, «Preparado para ESSA», sin selector de cliente; inicio y módulos de ESSA sin textos de ICETEX; consola sin errores. No se abrió una clase completa en el navegador.
+- Pendiente: F1 (tokens y fuente). Dejar de ejecutar en `docs/plan-icetex.md`, que queda como historial.

@@ -38,7 +38,7 @@ export const lab:LabModule={
     const camera=new ArcRotateCamera('street camera',-Math.PI/2,1.4,9.8,new Vector3(-1.5,4.7,5),scene);camera.fov=1.12;
     camera.lowerRadiusLimit=4;camera.upperRadiusLimit=14;camera.lowerBetaLimit=.75;camera.upperBetaLimit=1.55;camera.lowerAlphaLimit=-Math.PI/2-1;camera.upperAlphaLimit=-Math.PI/2+1;camera.minZ=.05;camera.maxZ=200;camera.attachControl(canvas,true);
     const view=buildPoleScene(scene),sound=createSound();
-    // `?cine` is for recording: no overlays, depth of field, free camera and keys 1-6 for the guided shots. `?toma=nombre` also cuts straight to one shot for stills.
+    // `?cine` is for recording: no overlays, depth of field, free camera and keys 1-7 for the guided shots. `?toma=nombre` also cuts straight to one shot for stills.
     const query=new URLSearchParams(location.search),still=query.get('toma'),cine=query.has('cine')||still!==null;
     const finish=applyCinematic(scene,camera);finish.pipeline.depthOfFieldEnabled=cine;
     const director=createDirector(camera,(focus,fStop)=>finish.focus(focus,fStop));

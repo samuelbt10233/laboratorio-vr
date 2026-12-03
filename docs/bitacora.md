@@ -464,3 +464,10 @@ Formato:
 - Sin cambios en la lógica ni en las tomas. Sin marcas ni logotipos reales.
 - Validación: pruebas y build correctos; revisado en el navegador el plano 6 y desde el frente y el lado opuesto.
 - Pendiente: el lado a contraluz sale oscuro con la luz actual; la placa y las franjas traseras no se han visto de cerca.
+
+## 2026-12-03 · Claude Code · V1 liniero, cielo, luz de relleno y vista previa del video
+- Vista previa del video de la clase: el responsable dejó «Friendly Instructor in a Bright Office.png» en la carpeta de la Vicerrectoría de Investigación. Se convierte a `public/img/video-instructor.jpg` (1672×941, unos 150 KB) y `renderVideo` (`src/demo/class-page.ts`) la usa de póster: el instructor a la izquierda y el botón de reproducir con el título en la pared de la derecha (`.class-video-frame.has-poster` en `src/essa-minimal.css`, con ajuste para móvil). Sigue sin reproducir nada y conserva «Video del tema · en producción».
+- Liniero: `src/labs/lineman.ts`, figura estilizada con casco, gafas, chaleco con bandas reflectivas, arnés, cinturón, guantes y botas; apunta al poste y sostiene una lista de chequeo. Colocado junto al poste en Cinco reglas. Nuevo plano 7 («liniero»).
+- Cielo: nubes como sprites (`createClouds` en `visual-kit.ts`); un primer intento con una segunda cúpula tapaba las casas y se descartó.
+- Luz de relleno fría desde el lado contrario al sol: el costado del camión a contraluz y la parte trasera del poste ya no salen negros.
+- Pendiente: figura de proporciones simples (no es un modelo realista); nubes sutiles; sin probar de nuevo P ni la electrónica tras estos cambios.

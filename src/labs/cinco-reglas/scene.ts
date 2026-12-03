@@ -1,6 +1,7 @@
 import { Color3, Color4, Curve3, DirectionalLight, DynamicTexture, GlowLayer, HemisphericLight, Material, Mesh, MeshBuilder, ParticleSystem, PBRMaterial, PointLight, Scene, ShadowGenerator, StandardMaterial, TransformNode, Vector3 } from '@babylonjs/core';
 import { buildLineTruck } from '../line-truck';
-import { createSky, lightFromSurroundings, pbr, surface } from '../visual-kit';
+import { buildLineman } from '../lineman';
+import { createClouds, createSky, lightFromSurroundings, pbr, surface } from '../visual-kit';
 import { ruleSteps, nextStep, type RuleAction, type RuleState } from './procedure';
 export type Target=RuleAction|'hint'|'reset';
 export interface PoleScene {floor:Mesh;sun:DirectionalLight;update(state:RuleState,message:string,hint:boolean,summary:string|null):void;arc():void;tick(seconds:number):void}
@@ -19,7 +20,10 @@ export function buildPoleScene(scene:Scene):PoleScene{
   sun.autoUpdateExtends=false;sun.orthoLeft=-17;sun.orthoRight=17;sun.orthoBottom=-9;sun.orthoTop=14;sun.shadowMinZ=1;sun.shadowMaxZ=70;
   const shadows=new ShadowGenerator(4096,sun);shadows.usePercentageCloserFiltering=true;shadows.filteringQuality=ShadowGenerator.QUALITY_HIGH;shadows.bias=.002;shadows.normalBias=.04;shadows.darkness=.25;
   new HemisphericLight('fill',new Vector3(0,1,-.3),scene).intensity=.12;
+  // Cool fill from the far side lifts the faces turned away from the sun (the truck's shadow side, the back of the pole) without flattening the shadows.
+  const fill=new DirectionalLight('fill sky',new Vector3(-.25,-.35,-.9).normalize(),scene);fill.intensity=1.1;fill.diffuse=hex('#bcd2ee');fill.specular=Color3.Black();
   const dome=createSky(scene,[{y:-1,color:'#6f7468'},{y:-.02,color:'#9a9c90'},{y:0,color:'#eadcc0'},{y:.12,color:'#cfdde4'},{y:.45,color:'#8fb9dc'},{y:1,color:'#4f87c4'}]);
+  createClouds(scene);
   const cast=<T extends Mesh>(mesh:T)=>{shadows.addShadowCaster(mesh);return mesh;};
   /** Physically based: `shine` (0 to 1) lowers the roughness; metals take `metal`. */
   const mat=(name:string,color:string,shine=0,metal=0)=>pbr(scene,name,color,{metal,rough:1-shine*1.3});
@@ -107,6 +111,9 @@ export function buildPoleScene(scene:Scene):PoleScene{
 
   // Line truck parked on the street, with an amber beacon.
   const lineTruck=buildLineTruck(scene,root,cast);lineTruck.root.position.set(6.5,0,11.2);const beaconMat=lineTruck.beacon;
+
+  // A lineman beside the pole, facing it, in full protective equipment: gives the scene scale and a person to train.
+  const lineman=buildLineman(scene,root,cast);lineman.position.set(-2.6,.02,5.1);lineman.rotation.y=Math.PI/2+.25;
 
   // Interactive elements on a tarp: each keeps its own materials so it can pulse as a hint or be marked as done.
   const hot:Partial<Record<RuleAction,Hotspot>>={};

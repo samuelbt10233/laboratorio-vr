@@ -1,4 +1,4 @@
-import { Color3, Color4, DefaultRenderingPipeline, DynamicTexture, ImageProcessingConfiguration, Mesh, MeshBuilder, PBRMaterial, ReflectionProbe, RenderTargetTexture, SSAO2RenderingPipeline, StandardMaterial, Texture, VertexBuffer, type Camera, type Scene } from '@babylonjs/core';
+import { Color3, Color4, DefaultRenderingPipeline, DynamicTexture, ImageProcessingConfiguration, Mesh, MeshBuilder, PBRMaterial, ReflectionProbe, RenderTargetTexture, SSAO2RenderingPipeline, StandardMaterial, Texture, TransformNode, VertexBuffer, type Camera, type Scene } from '@babylonjs/core';
 /** Look shared by the laboratories that are filmed: physically based materials, a procedural sky that also lights them, and the camera's post-processing. No logic, no interaction. */
 const hex=(value:string)=>Color3.FromHexString(value);
 export const pbr=(scene:Scene,name:string,color:string,{metal=0,rough=.6}:{metal?:number;rough?:number}={})=>{
@@ -68,4 +68,26 @@ export function applyCinematic(scene:Scene,camera:Camera,{occlusion=true,exposur
   pipeline.depthOfFieldEnabled=true;pipeline.depthOfFieldBlurLevel=1;pipeline.depthOfField.focalLength=50;pipeline.depthOfField.fStop=8;pipeline.depthOfField.focusDistance=9000;pipeline.depthOfField.lensSize=50;
   if(occlusion){const ssao=new SSAO2RenderingPipeline('contact shadows',scene,{ssaoRatio:.5,blurRatio:1},[camera]);ssao.radius=1.6;ssao.totalStrength=.9;ssao.base=.1;ssao.expensiveBlur=true;ssao.samples=16;ssao.maxZ=60;}
   return {pipeline,focus(distance,aperture=2.8){pipeline.depthOfField.focusDistance=distance*1000;pipeline.depthOfField.fStop=aperture;}};
+}
+/** Soft cumulus as camera-facing sprites scattered around the sky, seeded so every take shows the same clouds. Sprites, not a second dome: they sit in the depth buffer like any distant object and never cover the scene. */
+export function createClouds(scene:Scene,seed=3,distance=140){
+  let state=seed;const rand=()=>{state=(state*16807)%2147483647;return (state-1)/2147483646;};
+  const root=new TransformNode('clouds',scene);
+  const puff=(ctx:CanvasRenderingContext2D,x:number,y:number,rx:number,ry:number,alpha:number,color:string)=>{
+    ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${color},${alpha})`);g.addColorStop(.55,`rgba(${color},${alpha*.45})`);g.addColorStop(1,`rgba(${color},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,1,0,7);ctx.fill();ctx.restore();
+  };
+  // Three cloud shapes: a warm, flat-bottomed base and brighter tops built from overlapping puffs.
+  const materials=[0,1,2].map(v=>{
+    const W=1024,H=320,t=new DynamicTexture('cloud '+v,{width:W,height:H},scene,true),ctx=t.getContext() as CanvasRenderingContext2D;ctx.clearRect(0,0,W,H);
+    puff(ctx,W/2,H*.68,W*.42,H*.16,.8,'226,204,176');
+    for(let k=0;k<11;k++)puff(ctx,W*(.2+rand()*.6),H*(.42+rand()*.2),W*(.1+rand()*.12),H*(.14+rand()*.14),.95,'255,255,255');
+    t.hasAlpha=true;t.update();
+    const m=new StandardMaterial('cloud '+v,scene);m.diffuseTexture=t;m.useAlphaFromDiffuseTexture=true;m.emissiveColor=new Color3(.95,.95,.95);m.diffuseColor=Color3.Black();m.specularColor=Color3.Black();m.disableLighting=true;m.fogEnabled=false;m.backFaceCulling=false;return m;
+  });
+  for(let i=0;i<24;i++){
+    const az=i/24*Math.PI*2+rand()*.3,el=(9+rand()*30)*Math.PI/180,w=60+rand()*70;
+    const plane=MeshBuilder.CreatePlane('cloud',{width:w,height:w*.31},scene);plane.parent=root;plane.material=materials[i%3];plane.isPickable=false;plane.applyFog=false;
+    plane.position.set(Math.sin(az)*Math.cos(el)*distance,Math.sin(el)*distance,Math.cos(az)*Math.cos(el)*distance);plane.billboardMode=Mesh.BILLBOARDMODE_ALL;
+  }
+  return root;
 }

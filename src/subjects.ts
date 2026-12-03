@@ -70,30 +70,6 @@ export const subjects:readonly Subject[]=[
     ]
   },
   {
-    "id": "finanzas",
-    "title": "Educación financiera",
-    "description": "Organiza tu dinero durante los estudios, usa el crédito con responsabilidad y evita fraudes.",
-    "status": "available",
-    "laboratoryIds": [],
-    "previewContentIds": [
-      "finanzas-presupuesto",
-      "finanzas-credito",
-      "finanzas-fraudes"
-    ]
-  },
-  {
-    "id": "complementaria",
-    "title": "Formación complementaria",
-    "description": "Habilidades digitales, empleabilidad y emprendimiento para la transición al mundo laboral.",
-    "status": "available",
-    "laboratoryIds": [],
-    "previewContentIds": [
-      "complementaria-digital",
-      "complementaria-empleabilidad",
-      "complementaria-emprendimiento"
-    ]
-  },
-  {
     "id": "fluids",
     "title": "Mecánica de fluidos",
     "description": "Explora cómo se comportan los fluidos y qué significa la presión.",

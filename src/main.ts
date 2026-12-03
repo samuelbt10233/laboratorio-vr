@@ -45,8 +45,6 @@ import { distributionFigure } from './demo/figuras-distribucion';
 import { operationFigure } from './demo/figuras-operacion';
 import { meteringFigure } from './demo/figuras-medida';
 import { fundamentalsFigure } from './demo/figuras-fundamentos';
-import { financeFigure } from './demo/figuras-finanzas';
-import { complementaryFigure } from './demo/figuras-complementaria';
 import { currentClient } from './demo/cliente';
 import { myModules, openModules } from './demo/asignaciones';
 
@@ -390,8 +388,8 @@ function openReading(id:string,start:ClassPart='video'){
   $('#study-section-count').textContent=`${content.sections.length} ${content.sections.length===1?'apartado':'apartados'} de lectura`;
   renderVideo($('#class-video-slot'),content.title);
   $('#study-duration').textContent=content.duration;$('#study-lab-title').textContent=content.laboratoryTitle;
-  const practice=!!(content.runtimeClassId||content.labId),readingOnly=!practice&&currentClient().id==='icetex';
-  $<HTMLElement>('[data-class-part="practice"]').parentElement!.hidden=readingOnly;
+  const practice=!!(content.runtimeClassId||content.labId);
+  $<HTMLElement>('[data-class-part="practice"]').parentElement!.hidden=false;
   $('#study-status').textContent=content.simulator?`Simulador interactivo · ${content.duration}`:practice?`Práctica guiada en 3D · ${content.duration}`:'Laboratorio en preparación';
   const sections=$('#study-sections');sections.replaceChildren();
   content.sections.forEach((section,index)=>{
@@ -400,14 +398,14 @@ function openReading(id:string,start:ClassPart='video'){
     const title=document.createElement('h2');title.textContent=section.title;
     const text=document.createElement('p');text.textContent=section.text;
     const example=document.createElement('aside');example.textContent=section.example;
-    article.append(number,title,text);const drawing=electronicsDrawing(content.id,index)??conceptFigure(content.id,index)??distributionFigure(content.id,index)??operationFigure(content.id,index)??meteringFigure(content.id,index)??fundamentalsFigure(content.id,index)??financeFigure(content.id,index)??complementaryFigure(content.id,index);if(drawing)article.append(drawing);article.append(example);sections.append(article);
+    article.append(number,title,text);const drawing=electronicsDrawing(content.id,index)??conceptFigure(content.id,index)??distributionFigure(content.id,index)??operationFigure(content.id,index)??meteringFigure(content.id,index)??fundamentalsFigure(content.id,index);if(drawing)article.append(drawing);article.append(example);sections.append(article);
   });
   const button=$<HTMLButtonElement>('#study-prepare');button.disabled=!content.runtimeClassId&&!content.labId;
   button.textContent=content.simulator?'Abrir el simulador':practice?'Ir al laboratorio':'Laboratorio en preparación';
   renderEvaluation($('#class-evaluation-slot'),content.id,currentClient().evaluationNote.subjects.includes(content.subjectId)?currentClient().evaluationNote.text:undefined);
   button.onclick=()=>{if(content.runtimeClassId)openLab('class',content.runtimeClassId);else if(content.labId)openExternalLab(content.labId,content.id);};
   $('#study-practice-description').textContent=content.runtimeClassId?'Práctica guiada en 3D con acompañamiento del guía. Incluye la preparación del espacio antes de iniciar.':content.simulator?'Simulador de decisiones. Cada error explica su consecuencia.':content.labId?'Práctica del procedimiento en 3D. Cada error registra el riesgo asociado.':'La práctica en 3D de esta clase está en preparación.';
-  classPageList=classPages(content.sections,!readingOnly);
+  classPageList=classPages(content.sections,true);
   // Part numbers follow the parts this class has, so a class without lab numbers its evaluation 3, as in the step bar.
   classPageList.map(p=>p.part).filter((part,i,all)=>all.indexOf(part)===i).forEach((part,i)=>$(classPartSection[part]).querySelector('.class-part-title span')!.textContent=String(i+1));
   showClassPage(Math.max(0,partStart(classPageList,start)),true);

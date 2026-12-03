@@ -1,3 +1,50 @@
-.supervisor-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:25px 0}.supervisor-head h2{font-size:21px}.supervisor-head button{border:1px solid var(--m-line);background:#fff;color:var(--m-accent);border-radius:6px;padding:9px 13px;cursor:pointer}.supervisor-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}.supervisor-stats>div{padding:20px;border:1px solid var(--m-line);border-radius:9px;background:#fff}.supervisor-stats span{display:block;font-size:12px;color:var(--m-muted)}.supervisor-stats strong{display:block;font-size:28px;margin-top:12px;color:var(--m-accent)}.supervisor-note{font-size:12px!important;line-height:1.7;color:var(--m-muted);max-width:850px}.supervisor-table{overflow-x:auto;background:#fff;border:1px solid var(--m-line);border-radius:8px;margin:20px 0}.supervisor-table table{border-collapse:collapse;width:100%;font-size:12px;min-width:700px}.supervisor-table th{text-align:left;background:var(--m-page);color:var(--m-muted);font-weight:500}.supervisor-table td,.supervisor-table th{padding:18px 16px;border-bottom:1px solid var(--m-line)}.supervisor-table strong{font-weight:600}.supervisor-table small{display:block;margin-top:7px;color:var(--m-muted);font-size:11px}.supervisor-eyebrow{font-size:10px;letter-spacing:.08em}@media(max-width:600px){.supervisor-stats{grid-template-columns:1fr}.supervisor-head{align-items:flex-start;flex-direction:column}}
+/* Supervisor panel (Apple-Supervisor): header, widgets, 30-day bars and the crew as a grouped list. */
+html body .supervisor-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin:18px 0 0}
+html body .supervisor-kicker{font-size:15px;font-weight:600;color:var(--m-muted);text-transform:uppercase;letter-spacing:.02em}
+html body .supervisor-head h2{margin:2px 0 0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+html body .supervisor-head button{min-height:44px;padding:0 20px;border:0;border-radius:980px;background:var(--u-fill);color:var(--m-ink);font:500 17px var(--m-font);cursor:pointer}
+html body .supervisor-head button:hover{background:rgba(120,120,128,.2);color:var(--m-ink)}
+html body .supervisor-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:22px 0 0}
+html body .sv-card{padding:18px;border-radius:24px;background:var(--m-surface);min-height:150px;box-sizing:border-box}
+html body .supervisor-stats>div.sv-card{border:0}
+html body .sv-label{font-size:15px;font-weight:600}
+html body .sv-ok{color:var(--m-ok)}html body .sv-link{color:var(--u-link)}
+html body .sv-big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--m-ink);margin:0}
+html body .sv-big span{font-size:20px;font-weight:600;color:var(--u-faint)}
+html body .sv-ring{display:flex;align-items:center;gap:16px}
+html body .sv-ring svg{width:88px;height:88px;flex:none}
+html body .sv-tries{display:flex;flex-direction:column;justify-content:space-between}
+html body .sv-tries-row{display:flex;align-items:baseline;gap:10px;font-size:15px;color:var(--m-muted)}
+html body .sv-frequent{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#ffb35c,#ff8d28);color:#1d1d1f}
+html body .sv-frequent-label{font-size:15px;font-weight:600}
+html body .sv-frequent-text{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+html body .sv-days{margin-top:16px;padding:20px 22px;min-height:0}
+html body .sv-label-up{font-size:13px;font-weight:600;color:var(--m-muted);text-transform:uppercase}
+html body .sv-big-sm{font-size:28px;letter-spacing:-.02em}
+html body .sv-big-sm span{font-size:15px;font-weight:500;color:var(--m-muted)}
+html body .sv-bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:16px;border-bottom:.5px solid var(--u-separator)}
+html body .sv-bars span{flex:1;border-radius:4px 4px 1px 1px;background:rgba(0,136,255,.28)}
+html body .sv-bars span.is-peak{background:var(--u-blue)}
+html body .sv-axis{display:flex;justify-content:space-between;padding-top:6px;font-size:12px;color:var(--m-muted)}
+html body .sv-title{margin:30px 0 8px 16px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+html body .sv-group{list-style:none;margin:0;padding:0;overflow:hidden;border-radius:24px;background:var(--m-surface)}
+html body .sv-group li{position:relative}
+html body .sv-group li+li::before{content:'';position:absolute;top:0;left:70px;right:0;border-top:.5px solid var(--u-separator)}
+html body .sv-row{display:flex;align-items:center;gap:14px;padding:0 16px}
+html body .sv-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:#fff;font-size:15px;font-weight:600}
+html body .sv-copy{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+html body .sv-copy>div:first-child{flex:1 1 200px;min-width:0}
+html body .sv-copy strong{display:block;font-size:17px;font-weight:600}
+html body .sv-meta{display:block;font-size:15px;color:var(--m-muted)}
+html body .sv-detail{font-size:13px}
+html body .sv-bar{display:block;flex:0 1 160px;width:160px;height:6px;border-radius:3px;background:rgba(120,120,128,.14)}
+html body .sv-bar span{display:block;height:100%;border-radius:3px;background:var(--u-green)}
+html body .tone-doing .sv-bar span{background:var(--u-blue)}html body .tone-pending .sv-bar span{background:var(--u-faint)}
+html body .sv-pill{min-width:84px;padding:4px 10px;border-radius:980px;font-size:13px;font-weight:600;text-align:center;background:rgba(52,199,89,.15);color:var(--m-ok)}
+html body .tone-warn .sv-pill{background:rgba(255,141,40,.16);color:var(--u-orange-ink)}
+html body .tone-doing .sv-pill{background:rgba(0,136,255,.12);color:var(--u-link)}
+html body .tone-pending .sv-pill{background:var(--u-fill);color:var(--m-muted)}
+html body .supervisor-note{margin:10px 16px 0;font-size:13px!important;line-height:1.5;color:var(--m-muted);max-width:none}
+@media (max-width:760px){html body .supervisor-head h2{font-size:30px}html body .sv-bar{flex-basis:100%;width:auto}html body .sv-copy>div:first-child{flex-basis:100%}}
 .home-banner.supervisor-banner{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.home-banner.supervisor-banner h2{margin:0;white-space:nowrap;font-size:27px}.home-banner.supervisor-banner p{margin:0;font-size:13px}.supervisor-banner .supervisor-eyebrow{color:var(--m-on-deep-muted)}
 #main-menu.crew-on>.menu-hero,#main-menu.crew-on>.getting-started,#main-menu.crew-on>.home-help,#main-menu.crew-on>footer,#main-menu.crew-on .catalogue-search-frame,#main-menu.crew-on .experience-catalogue,#main-menu.crew-on #home-dashboard,#main-menu.crew-on #modules-dashboard,#main-menu.crew-on #module-dashboard{display:none!important}#main-menu.crew-on .catalogue-band{padding-top:16px!important}.crew-dashboard{width:100%;padding-bottom:30px}#crew-nav[hidden]{display:none!important}

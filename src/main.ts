@@ -2,6 +2,8 @@ import { renderSupervisor } from './demo/supervisor';
 import { renderCompetencias } from './demo/competencias';
 import { renderPanelEmpresa } from './demo/panel-empresa';
 import { renderSeleccion } from './demo/seleccion';
+import { renderIntroduccion } from './demo/introduccion';
+import { renderEquipo } from './demo/equipo';
 import { mountDemoEntry } from './demo/entry';
 import { electronicsDrawing } from './content/electronics-drawings';
 import './content/electronics-drawings.css';
@@ -313,7 +315,7 @@ $('#load').onclick=()=>{try{const raw=localStorage.getItem('umbral-circuit-v1');
 const sessions=new SessionStore();
 function sessionKey(){return mode==='class'?classSessionKey(activeClass.id):'free';}
 function saveSession(){if(currentView==='lab')sessions.save(sessionKey(),{circuit,selected,step,seen:[...inspectedParts],completed});}
-type CatalogueFilter='all'|'recent'|'modules'|'crew'|'competencias'|'panel'|'seleccion';
+type CatalogueFilter='all'|'recent'|'modules'|'crew'|'competencias'|'panel'|'seleccion'|'intro'|'equipo';
 let catalogueFilter:CatalogueFilter='all';
 let entryFilter:'all'|'class'|'free'='all';
 let catalogueSubject:string|null=null;
@@ -363,10 +365,18 @@ function renderCatalogue(){
   $('#catalogue-path').hidden=!subject;$('#catalogue-lab-name').textContent=subject?.title??'';
   $('#getting-started').hidden=!!subject||catalogueFilter!=='all'||!!query;
   const role=app.dataset.demoRole,seesCompetencias=role==='supervisora'||role==='talento';
-  const company=role==='talento'&&!catalogueSubject&&(catalogueFilter==='panel'||catalogueFilter==='seleccion');
-  $('#main-menu').classList.toggle('panel-on',company&&catalogueFilter==='panel');$('#main-menu').classList.toggle('seleccion-on',company&&catalogueFilter==='seleccion');$('#empresa-dashboard').hidden=!company;
-  $('#panel-nav').hidden=role!=='talento';$('#sel-nav').hidden=role!=='talento';
-  if(company){const host=$('#empresa-dashboard');if(catalogueFilter==='panel')renderPanelEmpresa(host,{openSelection:()=>navigateCatalogue('seleccion'),openMap:()=>navigateCatalogue('competencias')});else renderSeleccion(host);$('#header-context').textContent=catalogueFilter==='panel'?'Resumen':'Selección';}
+  const forRoles:Record<string,string[]>={panel:['talento'],seleccion:['talento'],intro:['tecnico','supervisora'],equipo:['supervisora']};
+  const company=!catalogueSubject&&!!forRoles[catalogueFilter]?.includes(role??'');
+  for(const key of Object.keys(forRoles))$('#main-menu').classList.toggle(`${key}-on`,company&&catalogueFilter===key);$('#empresa-dashboard').hidden=!company;
+  $('#panel-nav').hidden=role!=='talento';$('#sel-nav').hidden=role!=='talento';$('#intro-nav').hidden=role!=='tecnico'&&role!=='supervisora';$('#team-nav').hidden=role!=='supervisora';
+  if(company){
+    const host=$('#empresa-dashboard');
+    if(catalogueFilter==='panel')renderPanelEmpresa(host,{openSelection:()=>navigateCatalogue('seleccion'),openMap:()=>navigateCatalogue('competencias')});
+    else if(catalogueFilter==='seleccion')renderSeleccion(host);
+    else if(catalogueFilter==='intro')renderIntroduccion(host);
+    else renderEquipo(host,{exit:()=>navigateCatalogue('all')});
+    $('#header-context').textContent={panel:'Resumen',seleccion:'Selección',intro:'Introducción a la electricidad',equipo:'Laboratorio en equipo · Concepto'}[catalogueFilter as 'panel'];
+  }
   const comp=!subject&&catalogueFilter==='competencias'&&seesCompetencias;
   $('#main-menu').classList.toggle('comp-on',comp);$('#competencias-dashboard').hidden=!comp;$('#comp-nav').hidden=!seesCompetencias;if(comp){renderCompetencias($('#competencias-dashboard'));$('#header-context').textContent='Mapa de competencias';}
   const crew=!subject&&catalogueFilter==='crew'&&app.dataset.demoRole==='supervisora';

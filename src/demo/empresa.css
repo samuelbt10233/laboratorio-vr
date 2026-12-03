@@ -1,6 +1,6 @@
 /* Company screens for Desarrollo del talento: summary panel and candidate selection. */
-html body #main-menu:is(.panel-on,.seleccion-on)>.menu-hero,html body #main-menu:is(.panel-on,.seleccion-on)>.getting-started,html body #main-menu:is(.panel-on,.seleccion-on)>.home-help,html body #main-menu:is(.panel-on,.seleccion-on)>footer,html body #main-menu:is(.panel-on,.seleccion-on) .catalogue-search-frame,html body #main-menu:is(.panel-on,.seleccion-on) .experience-catalogue,html body #main-menu:is(.panel-on,.seleccion-on) :is(#home-dashboard,#modules-dashboard,#module-dashboard,#crew-dashboard,#competencias-dashboard){display:none!important}
-html body #main-menu:is(.panel-on,.seleccion-on) .catalogue-band{padding-top:16px!important}
+html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>.menu-hero,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>.getting-started,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>.home-help,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on)>footer,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) .catalogue-search-frame,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) .experience-catalogue,html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) :is(#home-dashboard,#modules-dashboard,#module-dashboard,#crew-dashboard,#competencias-dashboard){display:none!important}
+html body #main-menu:is(.panel-on,.seleccion-on,.intro-on,.equipo-on) .catalogue-band{padding-top:16px!important}
 html body .empresa-dashboard{width:100%;max-width:1240px;margin:0 auto;padding-bottom:30px}
 html body .empresa-dashboard[hidden]{display:none!important}
 html body .em-head{margin:18px 0 0;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
@@ -102,3 +102,65 @@ html body .em-log-line{display:flex;justify-content:space-between;gap:8px}
 html body .em-log-line strong{font-size:15px;font-weight:600}
 html body .em-log-line .em-sub,html body .em-log li .em-sub{font-size:13px;line-height:1.35}
 @media (max-width:760px){html body .em-head h2{font-size:28px}html body .em-facts{flex-direction:column}}
+/* Introduction (non-technical areas) */
+html body .em-lede{margin:6px 0 0;max-width:56ch}
+html body .in-wrap{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;align-items:flex-start}
+html body .in-hero{flex:1 1 360px;min-width:0;box-sizing:border-box;padding:18px;border-radius:26px;background:linear-gradient(150deg,#00c0e8,#0071e3);color:#fff}
+html body .in-hero-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+html body .in-hero h3{margin:6px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+html body .in-flow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:18px}
+html body .in-node{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:12px;font-weight:600;text-align:center}
+html body .in-node span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.22)}
+html body .in-node.is-on span{background:#fff;color:#0071e3}
+html body .in-node svg{width:22px;height:22px}
+html body .in-arrow{flex:none;width:14px;height:10px;fill:none;stroke:rgba(255,255,255,.8);stroke-width:2}
+html body .in-progress{height:6px;margin-top:18px;border-radius:3px;background:rgba(255,255,255,.3)}
+html body .in-progress span{display:block;width:60%;height:100%;border-radius:3px;background:#fff}
+html body .in-lessons{flex:1 1 360px;min-width:0}
+html body .in-lessons h3{margin:0 0 6px 16px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+html body .in-lesson{display:flex;align-items:center;gap:12px;padding:0 14px}
+html body .in-num{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(120,120,128,.14);color:var(--m-muted);font-size:13px;font-weight:700}
+html body .in-lesson-copy{display:flex;flex-direction:column;padding:11px 0}
+html body .in-lesson-copy strong{font-size:16px;font-weight:500}
+html body .in-lesson-copy .em-sub{font-size:13px}
+html body .em-list li:has(.in-lesson)+li::before{left:56px}
+/* Team lab mock-up */
+html body .eq-stage{display:flex;flex-direction:column;gap:18px;margin-top:18px;min-height:620px;padding:18px;border-radius:28px;background:#b9d0e6 url('/img/3d-distancias.png') center/cover;box-sizing:border-box}
+html body .eq-glass{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:var(--u-glass-shadow);color:var(--m-ink)}
+html body .eq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+html body .eq-left{display:flex;gap:10px;align-items:center}
+html body .eq-round{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;font-family:var(--m-font)}
+html body .eq-round svg{width:20px;height:20px}
+html body .eq-title{display:flex;flex-direction:column;padding:6px 18px;border-radius:980px}
+html body .eq-title strong{font-size:15px;font-weight:600}html body .eq-title span{font-size:12px;color:var(--m-text)}
+html body .eq-tag{padding:8px 14px;border-radius:980px;font-size:13px;font-weight:600}
+html body .eq-mid{flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+html body .eq-panel{box-sizing:border-box;max-width:100%;padding:16px;border-radius:28px}
+html body .eq-team{width:330px}html body .eq-steps{width:360px}
+html body .eq-panel h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+html body .eq-members{list-style:none;margin:6px 0 0;padding:0}
+html body .eq-members li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:.5px solid var(--u-separator)}
+html body .eq-members li:last-child{border-bottom:0}
+html body .eq-members li>div{flex:1;min-width:0}
+html body .eq-members strong{display:block;font-size:16px;font-weight:600}
+html body .eq-members span:not(.eq-avatar):not(.eq-mic){display:block;font-size:13px;color:var(--m-text)}
+html body .eq-members small{display:block;margin-top:2px;font-size:12px;color:var(--m-text)}
+html body .eq-avatar{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-size:15px;font-weight:600}
+html body .is-speaking .eq-avatar{box-shadow:0 0 0 3px var(--u-green)}
+html body .eq-mic{flex:none;color:var(--m-text)}html body .eq-mic svg{width:18px;height:18px}
+html body .is-speaking .eq-mic{color:var(--m-ok)}
+html body .eq-steps-head{display:flex;justify-content:space-between;align-items:baseline}
+html body .eq-steps-head span{font-size:15px;color:var(--m-text)}
+html body .eq-steps ol{list-style:none;margin:12px 0 0;padding:0}
+html body .eq-steps li{display:flex;gap:12px;align-items:center;min-height:46px}
+html body .eq-step-n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:rgba(120,120,128,.55);color:#fff;font-size:12px;font-weight:700}
+html body .eq-steps li.is-done .eq-step-n{background:var(--m-ok)}html body .eq-steps li.is-now .eq-step-n{background:var(--u-link)}
+html body .eq-step-t{flex:1;font-size:15px;font-weight:500}html body .eq-steps li.is-now .eq-step-t{font-weight:600}
+html body .eq-who{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-size:10px;font-weight:600}
+html body .eq-callout{margin:10px 0 0;padding:12px;border-radius:16px;background:rgba(0,136,255,.12);font-size:14px;line-height:1.4}
+html body .eq-callout b{color:var(--u-link)}
+html body .eq-controls{align-self:center;display:flex;gap:10px;align-items:center;padding:8px;border-radius:40px}
+html body .eq-ctl{border:0;background:rgba(255,255,255,.75);color:var(--m-ink)}
+html body .eq-ctl:disabled{cursor:default;opacity:.7}
+html body .eq-end{min-height:44px;padding:0 20px;border:0;border-radius:980px;background:#c41e22;color:#fff;font:500 17px var(--m-font);cursor:pointer}
+@media (max-width:760px){html body .eq-team,html body .eq-steps{width:100%}}

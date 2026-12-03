@@ -457,3 +457,10 @@ Formato:
 - Captura P: la primera captura salía negra (165 KB) porque el PNG se guardaba antes de que el cuadro a 4K estuviera listo. Ahora espera a que la escena esté lista y a cuatro cuadros; probado en el navegador integrado: 3840×2160, 16,5 MB, brillo medio normal, y el lienzo vuelve a su tamaño. Requiere que la pestaña esté visible.
 - Plano del camión: el primer encuadre quedaba tapado por el poste; ahora se ve de tres cuartos desde el lado opuesto.
 - Pendiente: modelos `.glb` CC0 solo si hace falta más detalle en los equipos; capturas finales para el brochure. No probado en Quest (la demo es solo PC).
+
+## 2026-12-03 · Claude Code · V1 nuevo diseño del camión
+- Qué: el camión de la calle pasa de cajas simples a un camión de brazo con canasta. Constructor propio `src/labs/line-truck.ts` (reutilizable por otros laboratorios), llamado desde `cinco-reglas/scene.ts`.
+- Diseño: cabina sobre el motor con parabrisas, ventanas, puertas con costuras y manijas, espejos, parrilla con listones, faros, defensa y placa; carrocería con ocho portones de equipo, franja naranja, rótulo «CUADRILLA 03», franjas reflectivas atrás y luces; ruedas con llanta, rin y tuercas (dobles atrás) y guardabarros; estabilizadores desplegados con base amarilla; torreta, brazo en dos tramos, cilindro hidráulico y canasta con borde naranja. El destello ámbar sigue pulsando.
+- Sin cambios en la lógica ni en las tomas. Sin marcas ni logotipos reales.
+- Validación: pruebas y build correctos; revisado en el navegador el plano 6 y desde el frente y el lado opuesto.
+- Pendiente: el lado a contraluz sale oscuro con la luz actual; la placa y las franjas traseras no se han visto de cerca.

@@ -489,3 +489,14 @@ Formato:
 - Archivos: `src/demo/supervisor.ts`, `src/demo/supervisor.css`, `src/demo/datos-ejemplo.ts`, `src/demo-supervisor.test.ts` (prueba nueva de las seis personas). Las reglas `.supervisor-*` antiguas de `essa-minimal.css` quedan sin efecto práctico; se limpian en F8.
 - Validación: 160 pruebas y build correctos. En el navegador, como supervisora: seis filas, anillo y totales, con y sin resultado de Andrés; a 375 px sin desplazamiento horizontal; consola sin errores. No se probó en Quest.
 - Pendiente: F5 (navegación por perfil, María Suárez y mapa de competencias). El icono de «Mi cuadrilla» en el menú sigue siendo el de inicio.
+
+## 2026-12-03 · Claude Code · Rediseño F5: navegación por perfil y mapa de competencias
+- Qué: sexta fase de `docs/diseno/guia-implementacion.md`.
+  - **Perfil nuevo:** María Suárez, Desarrollo del talento (`cliente.ts`). El acceso ofrece ya tres perfiles.
+  - **Navegación por perfil (D3):** el técnico ve Inicio y Módulos; la supervisora, además, «Mi cuadrilla» y «Mapa de competencias»; María Suárez entra directa al mapa y solo ve esa entrada (el resto del menú se oculta con `#app[data-demo-role="talento"]`). Nuevo valor `competencias` de `catalogueFilter` en `main.ts`, entrada `data-nav-filter="competencias"` en `template.ts` y contenedor `#competencias-dashboard`; si el perfil de talento cae en otra vista, `renderCatalogue` lo devuelve al mapa.
+  - **Mapa de competencias** (`demo/competencias.ts`, `competencias.css`): mapa de calor de las seis personas por siete competencias con los niveles fijos de `renderVals()` del mockup (D4, incluida la celda de Andrés en «Cinco reglas», «Domina»), leyenda, recuadro «¿Cómo se calcula cada nivel?» rotulado «Propuesta · por confirmar», detalle de Julián Pérez (brecha crítica en verificar tensión, evolución y plan sugerido) y «Dónde está el riesgo», calculado de los mismos niveles (Distancias 83 %). Cada celda lleva `aria-label` y título con el nivel. El mapa no lee `localStorage`.
+  - Los iconos de «Mi cuadrilla» (personas) y del mapa (cuadrícula) se añaden al menú.
+- No se añadieron los botones «Exportar» y «Asignar reentrenamiento» ni el selector de cuadrillas del mockup (solo hay datos de la 07 y no harían nada); el título lo dice («Cuadrilla 07»).
+- Archivos: `src/demo/cliente.ts`, `src/demo/competencias.ts` y `.css` (nuevos), `src/template.ts`, `src/main.ts`, `src/essa-minimal.css`, `src/demo-supervisor.test.ts` (prueba de los tres perfiles).
+- Validación: 161 pruebas y build correctos. En el navegador: cada uno de los tres perfiles con su menú, la supervisora abre el mapa desde su menú, María Suárez entra directa al mapa; a 375 px sin desplazamiento horizontal (el mapa se desplaza dentro de su caja) y consola sin errores. No se probó en Quest.
+- Pendiente: F6 (selección, panel de empresa, introducción y laboratorio en equipo), con lo que María Suárez tendrá también el panel y la selección; hoy su inicio es el mapa.

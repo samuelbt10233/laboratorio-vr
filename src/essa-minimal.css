@@ -578,3 +578,8 @@ html body .class-pager button{white-space:nowrap}
 html body .class-steps li{min-width:0}
 html body .class-steps button{min-width:0;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:480px){html body .class-steps button{padding:0 4px;font-size:13px;gap:3px}html body .class-steps button.done::before{width:11px;height:11px;-webkit-mask-size:11px;mask-size:11px}}
+
+/* Navigation by profile: Desarrollo del talento sees only the company screens (decision D3). */
+html body #app[data-demo-role="talento"] .atlas-header :is([data-nav-filter="all"],[data-nav-filter="modules"],#laboratory-nav,.portal-nav-label,#welcome-nav,.atlas-search){display:none}
+html body .atlas-header .nav-item[data-nav-filter="crew"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.8 3 6'/%3E%3C/svg%3E")}
+html body .atlas-header .nav-item[data-nav-filter="competencias"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='4'/%3E%3Cpath d='M4 10h16M10 4v16'/%3E%3C/svg%3E")}

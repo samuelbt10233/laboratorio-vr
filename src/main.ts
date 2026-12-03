@@ -1,4 +1,5 @@
 import { renderSupervisor } from './demo/supervisor';
+import { renderCompetencias } from './demo/competencias';
 import { mountDemoEntry } from './demo/entry';
 import { electronicsDrawing } from './content/electronics-drawings';
 import './content/electronics-drawings.css';
@@ -310,7 +311,7 @@ $('#load').onclick=()=>{try{const raw=localStorage.getItem('umbral-circuit-v1');
 const sessions=new SessionStore();
 function sessionKey(){return mode==='class'?classSessionKey(activeClass.id):'free';}
 function saveSession(){if(currentView==='lab')sessions.save(sessionKey(),{circuit,selected,step,seen:[...inspectedParts],completed});}
-type CatalogueFilter='all'|'recent'|'modules'|'crew';
+type CatalogueFilter='all'|'recent'|'modules'|'crew'|'competencias';
 let catalogueFilter:CatalogueFilter='all';
 let entryFilter:'all'|'class'|'free'='all';
 let catalogueSubject:string|null=null;
@@ -320,6 +321,7 @@ function entryVisited(entry:SubjectEntry):boolean{
   return !entry.planned&&sessions.has(entry.classId?classSessionKey(entry.classId):'free');
 }
 function renderCatalogue(){
+  if(app.dataset.demoRole==='talento'&&!catalogueSubject)catalogueFilter='competencias';
   const query=normalise($<HTMLInputElement>('#experience-search').value.trim());
   const subject=catalogueSubject?getSubject(catalogueSubject):null;
   const searchable=catalogueSubject||!query?subjectEntries(catalogueSubject):[...subjectEntries(null),...subjectEntries(null).flatMap(s=>subjectEntries(s.subjectId))];
@@ -358,6 +360,9 @@ function renderCatalogue(){
   $('#catalogue-description').textContent=subject?'Empieza por la lectura; la práctica está al final.':'';
   $('#catalogue-path').hidden=!subject;$('#catalogue-lab-name').textContent=subject?.title??'';
   $('#getting-started').hidden=!!subject||catalogueFilter!=='all'||!!query;
+  const role=app.dataset.demoRole,seesCompetencias=role==='supervisora'||role==='talento';
+  const comp=!subject&&catalogueFilter==='competencias'&&seesCompetencias;
+  $('#main-menu').classList.toggle('comp-on',comp);$('#competencias-dashboard').hidden=!comp;$('#comp-nav').hidden=!seesCompetencias;if(comp){renderCompetencias($('#competencias-dashboard'));$('#header-context').textContent='Mapa de competencias';}
   const crew=!subject&&catalogueFilter==='crew'&&app.dataset.demoRole==='supervisora';
   $('#main-menu').classList.toggle('crew-on',crew);$('#crew-dashboard').hidden=!crew;$('#crew-nav').hidden=app.dataset.demoRole!=='supervisora';if(crew){renderSupervisor($('#crew-dashboard'));$('#header-context').textContent='Mi cuadrilla';}
   const home=!subject&&catalogueFilter==='all'&&!query;$('#main-menu').classList.toggle('home-on',home);if(home)renderHome($('#home-dashboard'),{openSubject,openReading,openModules:()=>navigateCatalogue('modules')},app.dataset.demoRole);
@@ -550,7 +555,7 @@ xrRuntime=new QuestRuntime(scene,camera,{
 });
 $('#quest-preview').onclick=()=>xrRuntime?.togglePreview();
 void xrRuntime.initialize($<HTMLButtonElement>('#enter-vr'),$('#xr-status')).finally(()=>{presentationReady=true;updateLaunchButton();});
-mountDemoEntry(app,()=>navigateCatalogue('all'));
+mountDemoEntry(app,()=>navigateCatalogue(app.dataset.demoRole==='talento'?'competencias':'all'));
 rebuild();showMenu();engine.runRenderLoop(()=>{
   if(currentView!=='lab'){if(currentView==='ready'&&xrRuntime?.isImmersive())scene.render();return;}
   if(document.activeElement!==canvas||spatialControls.isEditing())navigationKeys.clear();

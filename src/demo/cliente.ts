@@ -21,6 +21,7 @@ const essa:DemoClient={
   profiles:[
     {role:'tecnico',name:'Andrés Rojas',initials:'AR',title:'Técnico liniero',greeting:'Hola, Andrés'},
     {role:'supervisora',name:'Laura Gómez',initials:'LG',title:'Supervisora, jefa de cuadrilla',greeting:'Hola, Laura'},
+    {role:'talento',name:'María Suárez',initials:'MS',title:'Desarrollo del talento',greeting:'Hola, María'},
   ],
   art:POLE,practiceClassId:'distribucion-cinco-reglas',
   subtitle:'Elige un módulo. Cada clase empieza con una lectura breve y termina con una práctica en 3D.',

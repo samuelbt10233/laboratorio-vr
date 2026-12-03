@@ -420,11 +420,6 @@ html body .hm-big span{font-size:20px;font-weight:600;color:var(--u-faint)}
 html body .hm-ring-row{display:flex;align-items:center;gap:16px}
 html body .hm-ring{width:76px;height:76px;flex:none}
 html body .hm-ring-row .hm-note{margin-top:4px}
-html body .hm-practice{position:relative;overflow:hidden;justify-content:flex-end;padding:10px;background:#b9d0e6 url('/img/3d-cortacircuitos.png') center 30%/cover;cursor:pointer}
-html body .hm-practice:disabled{cursor:default}
-html body .hm-glass{display:block;width:100%;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.8)}
-html body .hm-glass-label{display:block;font-size:12px;font-weight:600;color:var(--m-text)}
-html body .hm-glass strong{display:block;font-size:15px;font-weight:600;color:var(--m-ink)}
 html body .hm-minutes-top{display:flex;justify-content:space-between}
 html body .hm-bars{display:flex;align-items:flex-end;gap:6px;height:46px}
 html body .hm-bars span{flex:1;border-radius:4px;background:rgba(0,136,255,.28)}
@@ -537,7 +532,7 @@ html body .class-reading-section aside{margin:20px 0 0;padding:16px 20px;border-
 
 /* Home layout by the width it really has (container queries): wide screens use the space, narrow ones stack. */
 html body #main-menu.home-on .home-dashboard{max-width:1440px;container-type:inline-size;container-name:home}
-html body .hm-widgets{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html body .hm-widgets{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 html body .hm-widget{min-height:190px;padding:22px}
 html body .hm-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin-top:40px;align-items:start}
 html body .hm-col,html body .hm-col+.hm-col{flex:none}
@@ -554,8 +549,7 @@ html body .hm-head h1{font-size:38px}
 @container home (max-width:759px){
   html body .hm-widgets{grid-template-columns:minmax(0,1fr);gap:16px}
   html body .hm-widget{min-height:0}
-  html body .hm-practice{min-height:200px}
-  html body .hm-progress{gap:18px}
+    html body .hm-progress{gap:18px}
   html body .hm-head{align-items:flex-start}
   html body .hm-head h1{font-size:30px}
   html body .hm-cap{width:100%}

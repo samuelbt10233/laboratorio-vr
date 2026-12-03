@@ -554,3 +554,9 @@ Formato:
 - Archivos: `src/essa-minimal.css`, `src/demo/empresa.css`, `src/demo/competencias.css`.
 - Validación: 161 pruebas y build correctos. En el navegador, a 2000 px el inicio ocupa 1440 px con tres widgets y dos listas, y los módulos van en tres columnas; a 1100 px (contenedor de 689 px) y a 375 px el inicio va en una columna, sin desplazamiento horizontal. No se revisaron a 2000 px la cuadrilla, el mapa ni el resumen de empresa, y no se probó en Quest.
 - Pendiente: revisar el resto de pantallas en pantallas anchas si el responsable lo pide.
+
+## 2026-12-03 · Claude Code · Inicio sin la captura del laboratorio
+- Qué: a petición del responsable, el inicio del técnico ya no muestra la tarjeta «Próxima práctica» con la captura del laboratorio 3D. Quedan dos widgets (avance del primer módulo y minutos en el laboratorio), en dos columnas a partir de 760 px de ancho útil y en una por debajo. La próxima práctica sigue visible en «Esta semana» y en el botón «Continuar clase».
+- Archivos: `src/demo/home.ts`, `src/essa-minimal.css` (se borran las reglas `.hm-practice` y `.hm-glass`). La imagen `public/img/3d-cortacircuitos.png` se conserva porque la usa la landing.
+- Validación: 161 pruebas y build correctos; en el navegador el inicio muestra 2 widgets sin la tarjeta y sin desplazamiento horizontal.
+- Pendiente: nada.

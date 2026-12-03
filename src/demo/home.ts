@@ -39,17 +39,13 @@ export function renderHome(host:HTMLElement,actions:HomeActions,role?:string){
     const num=el('div');num.innerHTML=`<div class="hm-big">${progress.done}<span>/${progress.total}</span></div><div class="hm-note">clases completadas</div>`;
     body.append(num);w1.append(body);w1.style.setProperty('--hm-ink',`var(${COLORS[0][1]})`);
   }
-  const next=pending[0];
-  const w2=el('button','hm-widget hm-practice');w2.type='button';w2.disabled=!next;
-  const cap=el('span','hm-glass');cap.append(el('span','hm-glass-label',next?`Próxima práctica · ${dueIn(next.review,today).toLowerCase()}`:'Sin prácticas pendientes'),el('strong','',next?next.title:'Estás al día'));
-  w2.append(cap);if(next)w2.onclick=()=>actions.openReading(next.classId);
   const w3=widget('hm-minutes'),total=WEEK.reduce((a,b)=>a+b,0),max=Math.max(...WEEK),todayIndex=(today.getDay()+6)%7;
   const top=el('div','hm-minutes-top');top.append(el('span','hm-label hm-blue','En laboratorio'),el('span','hm-note','Esta semana'));
   const big=el('div','hm-big');big.innerHTML=`${total} <span>min</span>`;
   const bars=el('div','hm-bars');bars.setAttribute('role','img');bars.setAttribute('aria-label',`Minutos en el laboratorio por día: ${WEEK.map((m,i)=>`${DAYS[i]} ${m}`).join(', ')}`);
   WEEK.forEach((m,i)=>{const b=el('span',i===todayIndex?'is-today':'');b.style.height=`${Math.max(8,Math.round(m/max*100))}%`;bars.append(b);});
   w3.append(top,big,bars);
-  widgets.append(w1,w2,w3);
+  widgets.append(w1,w3);
 
   const cols=el('div','hm-cols');
   const modules=el('section','hm-col');modules.append(el('h2','','Mis módulos'));const modList=el('ul','hm-group');

@@ -67,6 +67,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `hecha`.
 | D4 | Panel del supervisor con cuadrilla de ejemplo y el resultado real de la práctica | Codex | en revisión | D1 |
 | D5 | Ensayo completo sobre Railway, prueba de D2 en Quest y video de respaldo | Responsable + Codex (relevo) | pendiente | D1–D4 |
 | D6 | Apoyos visuales de los ganchos: bloque de video en la lectura y maqueta del editor de clases | Quien termine antes | pendiente | D3, D4 |
+| V1 | Realismo visual para el video y el brochure: kit de luz y materiales, laboratorio exterior (Cinco reglas) con tomas guiadas, luego electrónica básica | Sonnet | en curso | D2 |
 
 **Hora de congelar el código: esta noche.** Lo que no esté integrado y ensayado entonces no entra en la demo. Si falta tiempo, se recorta en este orden: D6, D3, D4. Nunca D2.
 

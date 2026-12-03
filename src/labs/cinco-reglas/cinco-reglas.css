@@ -29,3 +29,4 @@
 .cinco-reglas-panel.arc{background:rgba(90,28,23,.95)}
 .cinco-reglas-panel.arc h3{color:#ffb4a6}
 @media (max-width:700px){.cinco-reglas-panel{top:auto;max-height:40%}}
+.cine .cinco-reglas-controls,.cine .cinco-reglas-panel{display:none}

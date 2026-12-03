@@ -1,9 +1,11 @@
-import { ArcRotateCamera, DynamicTexture, Engine, HemisphericLight, PointerEventTypes, Scene, Vector3 } from '@babylonjs/core';
+import { ArcRotateCamera, DynamicTexture, Engine, PointerEventTypes, Scene, Vector3 } from '@babylonjs/core';
 import type { LabModule } from '../types';
 import { enableXR } from '../industrial/xr';
 import { attempt, nextStep, ruleSteps, startProcedure, type RuleAction, type RuleState } from './procedure';
 import { saveResult } from './result';
 import { buildPoleScene, type Target } from './scene';
+import { createDirector } from './tomas';
+import { applyCinematic } from '../visual-kit';
 import { createSound } from './sound';
 import './cinco-reglas.css';
 const START_MESSAGE='Seleccionar cada elemento en el orden del procedimiento. «Pista» muestra el paso siguiente.';
@@ -33,10 +35,20 @@ export const lab:LabModule={
       add('p',`Errores: ${state.errors}`,'cinco-reglas-errors');
     };
     const engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true}),scene=new Scene(engine);
-    new HemisphericLight('sky',new Vector3(0,1,-.2),scene).intensity=.55;
     const camera=new ArcRotateCamera('street camera',-Math.PI/2,1.4,9.8,new Vector3(-1.5,4.7,5),scene);camera.fov=1.12;
     camera.lowerRadiusLimit=4;camera.upperRadiusLimit=14;camera.lowerBetaLimit=.75;camera.upperBetaLimit=1.55;camera.lowerAlphaLimit=-Math.PI/2-1;camera.upperAlphaLimit=-Math.PI/2+1;camera.minZ=.05;camera.maxZ=200;camera.attachControl(canvas,true);
     const view=buildPoleScene(scene),sound=createSound();
+    // `?cine` is for recording: no overlays, depth of field, free camera and keys 1-6 for the guided shots. `?toma=nombre` also cuts straight to one shot for stills.
+    const query=new URLSearchParams(location.search),still=query.get('toma'),cine=query.has('cine')||still!==null;
+    const finish=applyCinematic(scene,camera);finish.pipeline.depthOfFieldEnabled=cine;
+    const director=createDirector(camera,(focus,fStop)=>finish.focus(focus,fStop));
+    host.classList.toggle('cine',cine);
+    /** P saves the current frame at 3840x2160, with the same finish as the video: the stills for the brochure. */
+    const capture=()=>{engine.setSize(3840,2160);scene.render();canvas.toBlob(blob=>{if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`cinco-reglas-${Date.now()}.png`;a.click();URL.revokeObjectURL(a.href);}engine.resize();});};
+    // The floating names help while practising but clutter a still: hidden in captures, L shows or hides them.
+    const labels=scene.meshes.filter(m=>m.name.startsWith('label '));let showLabels=!still;labels.forEach(m=>m.setEnabled(showLabels));
+    const shotKey=(e:KeyboardEvent)=>{if(!cine||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='p')capture();else if(k==='l'){showLabels=!showLabels;labels.forEach(m=>m.setEnabled(showLabels));}else director.go(e.key,3.5);};
+    if(cine){camera.lowerRadiusLimit=1.5;camera.upperRadiusLimit=40;camera.lowerBetaLimit=.2;camera.upperBetaLimit=Math.PI/2+.1;camera.lowerAlphaLimit=null;camera.upperAlphaLimit=null;window.addEventListener('keydown',shotKey);director.go(still||'general',0);}
     let state:RuleState=startProcedure(),message=START_MESSAGE,hint=false,disposed=false,started=performance.now(),summary:string|null=null;
     const refresh=()=>{view.update(state,message,hint,summary);drawPanel();sound.setLive(!state.done.includes('abrir'));};
     const certificate=(seconds:number)=>{
@@ -64,11 +76,11 @@ export const lab:LabModule={
     refresh();
     // A new engine drops the first upload of dynamic textures: send them again once the first frame is out.
     scene.onAfterRenderObservable.addOnce(()=>{for(const texture of scene.textures)if(texture instanceof DynamicTexture)texture.update();});
-    engine.runRenderLoop(()=>{view.tick(engine.getDeltaTime()/1000);scene.render();});
+    engine.runRenderLoop(()=>{const dt=engine.getDeltaTime()/1000;view.tick(dt);director.tick(dt);scene.render();});
     const resize=()=>engine.resize();window.addEventListener('resize',resize);
     let disposeXR=()=>{};
     void enableXR(scene,view.floor,vr,status,()=>disposed).then(dispose=>{if(disposed)dispose();else disposeXR=dispose;});
-    session={dispose:()=>{disposed=true;window.removeEventListener('resize',resize);disposeXR();sound.dispose();engine.stopRenderLoop();scene.dispose();engine.dispose();session=null;}};
+    session={dispose:()=>{disposed=true;window.removeEventListener('resize',resize);window.removeEventListener('keydown',shotKey);disposeXR();sound.dispose();engine.stopRenderLoop();scene.dispose();engine.dispose();session=null;}};
   },
   unmount(){session?.dispose();},
 };

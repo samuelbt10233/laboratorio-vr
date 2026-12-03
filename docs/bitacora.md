@@ -444,3 +444,12 @@ Formato:
 - Archivos: `src/essa-minimal.css` (`.class-wrap` pasa de `margin:0` a `margin:0 auto`).
 - Validación: 173 pruebas y build correctos. Medido en 2560 y 1920 px: la clase queda centrada; acceso, inicio, módulos, módulo, «Mi cuadrilla», preparación de electrónica y laboratorio ya estaban centrados y no cambian.
 - Pendiente: nada.
+
+## 2026-12-03 · Claude Code · V1 realismo visual para video y brochure
+- Qué: la demo se entrega como video grabado (tomas guiadas, solo PC) más un brochure en PDF; el cliente solo ve lo que sale en cámara. Se mejora primero el laboratorio exterior «Cinco reglas» y después se ajusta electrónica básica. Rama `claude/visual-realismo`, carpeta `laboratorio-vr-claude-visual`.
+- Kit común `src/labs/visual-kit.ts`: materiales PBR, cielo en degradado que también ilumina (sonda de reflexión, sin descargar HDRI), superficies con relieve y juntas (`surface`), y acabado de cámara (tonos ACES, bloom, oclusión ambiental, grano, viñeta y profundidad de campo).
+- Escena `src/labs/cinco-reglas/scene.ts`: luz de tarde con sombras de 4096, asfalto, acera y pasto con relieve, casas con techo a cuatro aguas y chimenea, árboles con copa de varias esferas, aisladores y boquillas torneadas, transformador con aletas, cortacircuitos con herrajes, camión con compartimentos, y equipos (casco, guantes, pértiga, detector, conos) con más detalle. Los cables siguen una curva suave.
+- Tomas: `src/labs/cinco-reglas/tomas.ts`. Con `?cine` en la dirección no hay paneles, la cámara es libre y las teclas 1–6 viajan entre planos (general, poste, cortacircuitos, equipos, arco, camión). `?toma=nombre` corta directo a un plano. P guarda un PNG de 3840×2160 con el mismo acabado; L muestra u oculta las etiquetas.
+- Sin cambios en la lógica (`procedure.ts`) ni en el portal. Sin ficheros de modelos ni descargas: todo es geometría y texturas por código.
+- Validación: 173 pruebas y build correctos; revisados en el navegador los planos general, poste, cortacircuitos y equipos, sin errores en consola.
+- Pendiente: ver el arco eléctrico con el nuevo acabado y afinar su plano; plano del camión; modelos `.glb` CC0 para las piezas protagonistas si hace falta más detalle; electrónica básica; capturas finales a 4K para el brochure. No probado en Quest (la demo es solo PC).

@@ -1,7 +1,7 @@
 /* Sign-in: one centred card with the start page's dark band on top and the profiles as the way in. */
 html body .demo-entry{position:fixed;inset:0;z-index:10000;overflow:auto;display:grid;place-items:center;padding:24px 16px;background:var(--m-page);color:var(--m-ink);font-family:var(--m-font)}
 html body .demo-entry[hidden]{display:none}
-html body .demo-entry-card{width:100%;max-width:480px;border:1px solid var(--m-line);border-radius:16px;background:var(--m-surface);overflow:hidden;box-shadow:0 12px 32px rgba(23,36,43,.06)}
+html body .demo-entry-card{width:100%;max-width:480px;border:1px solid var(--m-line);border-radius:16px;background:var(--m-surface);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.06)}
 html body .demo-entry-head{position:relative;display:flex;align-items:center;gap:28px;min-height:112px;padding:0 28px;background:var(--m-deep);color:#fff}
 html body .demo-entry-brand{display:flex;flex-direction:column;font-size:20px;font-weight:600;line-height:1.1;color:#fff}
 html body .demo-entry-brand span{font-size:14px;font-weight:400;color:var(--m-on-deep-muted)}

@@ -1,6 +1,9 @@
 /* ESSA demo: a quiet, task-first portal. Loaded last; `html body` lifts these rules over the stacked themes.
    One accent (line blue) for actions and the current place; one signal (safety yellow) marks the assigned route. */
-:root{--m-page:#f4f6f8;--m-surface:#fff;--m-subtle:#eef2f5;--m-ink:#16232b;--m-text:#2c3a42;--m-muted:#56656d;--m-line:#dde3e7;--m-line-strong:#c4cdd4;--m-deep:#123a56;--m-accent:#1d4f73;--m-accent-hover:#163e5b;--m-accent-soft:#e8eff5;--m-accent-tint:#f4f8fb;--m-on-deep:#dbe6ee;--m-on-deep-muted:#b7cad8;--m-on-deep-line:#3d6481;--m-signal:#f2c230;--m-signal-ink:#6b5310;--m-signal-soft:#fdf3d0;--m-ok:#1d6340;--m-ok-soft:#e7f3ec;--m-bad:#962d24;--m-bad-soft:#fbecea;--m-shadow:0 1px 2px rgba(22,35,43,.05);--m-shadow-raised:0 2px 8px rgba(22,35,43,.08);--m-font:'IBM Plex Sans',system-ui,sans-serif}
+:root{--m-page:#f2f2f7;--m-surface:#fff;--m-subtle:#f5f5f7;--m-ink:#1d1d1f;--m-text:#3c3c43;--m-muted:#6e6e73;--m-line:#e5e5ea;--m-line-strong:#c7c7cc;--m-deep:#1c1c1e;--m-accent:#0066cc;--m-accent-hover:#0071e3;--m-accent-soft:#e8f2ff;--m-accent-tint:#f2f8ff;--m-on-deep:#f5f5f7;--m-on-deep-muted:#a1a1a6;--m-on-deep-line:rgba(255,255,255,.18);--m-signal:#ffcc00;--m-signal-ink:#8a6d00;--m-signal-soft:#fff7d6;--m-ok:#1f7a35;--m-ok-soft:#e6f6ea;--m-bad:#c41e22;--m-bad-soft:#ffecec;--m-shadow:none;--m-shadow-raised:0 8px 32px rgba(0,0,0,.07);--m-font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;
+  /* Platform palette (docs/diseno/guia-implementacion.md §3); tokens without an --m- equivalent. */
+  --u-faint:#8e8e93;--u-fill:rgba(120,120,128,.12);--u-separator:rgba(60,60,67,.2);--u-action:#0071e3;--u-link:#0066cc;--u-blue:#0088ff;--u-green:#34c759;--u-orange:#ff8d28;--u-orange-ink:#c93400;--u-red:#ff383c;--u-yellow:#ffcc00;--u-cyan:#00c0e8;--u-cyan-ink:#0070a0;--u-indigo:#6155f5;--u-purple:#bf5af2;--u-glass-shadow:0 8px 32px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.95)}
+html body{-webkit-font-smoothing:antialiased}
 html body,html body button,html body input{font-family:var(--m-font)}
 html body{background:var(--m-page);color:var(--m-ink)}
 html body :focus-visible{outline:2px solid var(--m-accent);outline-offset:2px}
@@ -127,7 +130,7 @@ html body #main-menu.home-on .menu-kicker{display:inline-block;margin:0 0 22px;p
 html body #main-menu.home-on #menu-title{font-size:40px;letter-spacing:-.02em}
 html body #main-menu.home-on #menu-subtitle{margin:12px auto 0;font-size:16px}
 html body .catalogue-search-frame{display:block;max-width:1200px;margin:36px auto 0;padding:4px;border:1px solid var(--m-line);border-radius:12px;background:var(--m-page)}
-html body .catalogue-search{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--m-line);border-radius:9px;background:var(--m-surface);box-shadow:0 1px 2px rgba(23,36,43,.06)}
+html body .catalogue-search{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1px solid var(--m-line);border-radius:9px;background:var(--m-surface);box-shadow:0 1px 2px rgba(0,0,0,.06)}
 html body .catalogue-search svg{width:18px;height:18px;fill:none;stroke:var(--m-muted);stroke-width:2;flex:none}
 html body .catalogue-search input{flex:1;border:0;outline:0;background:none;font:16px var(--m-font);color:var(--m-ink)}
 html body .catalogue-search .search-shortcut kbd{font:12px var(--m-font);padding:3px 7px;border:1px solid var(--m-line);border-radius:5px;background:var(--m-page);color:var(--m-muted)}
@@ -400,7 +403,7 @@ html body .atlas-header .nav-item.active{background:var(--m-accent-soft);color:v
 html body .atlas-header .nav-item.active::before{background:var(--m-accent)}
 html body .atlas-header .nav-item:hover:not(.active){background:var(--m-subtle)}
 html body .header-right .demo,html body .demo-entry-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--m-line);background:var(--m-surface);color:var(--m-muted);font-weight:500;border-radius:999px;padding:4px 11px}
-html body .header-right .demo::before,html body .demo-entry-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--m-signal);box-shadow:0 0 0 1px rgba(107,83,16,.25)}
+html body .header-right .demo::before,html body .demo-entry-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--m-signal);box-shadow:0 0 0 1px rgba(138,109,0,.25)}
 html body .home-activity.is-next,html body .class-row.is-next{background:var(--m-accent-tint)}
 html body .home-bar{height:6px;background:var(--m-subtle)}
 html body :is(.home-count,.home-module-count,.module-card-count,.home-due,.class-status,.home-stat strong,.module-summary strong,.supervisor-stats strong,.supervisor-table td){font-variant-numeric:tabular-nums}

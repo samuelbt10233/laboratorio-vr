@@ -64,10 +64,9 @@ html body .catalogue-path{font-size:13px;color:var(--m-muted)}
 html body #main-menu>footer{display:none}
 
 /* Reading and launch pages: drop the shouting labels, keep the content. */
-html body .welcome-eyebrow,html body .study-hero .eyebrow,html body .course-route{display:none}
+html body .welcome-eyebrow{display:none}
 html body .atlas-primary,html body .start-tutorial{background:var(--m-accent);border-color:var(--m-accent);color:#fff;border-radius:6px;box-shadow:none;font-weight:600}
 html body .atlas-primary:hover,html body .start-tutorial:hover{background:var(--m-accent-hover)}
-html body .study-facts>span{display:none}
 
 html body h1,html body h2,html body h3{font-family:var(--m-font)}
 html body .atlas-header .nav-item:before,html body .atlas-header .nav-item[data-nav-filter]:before,html body .atlas-header #welcome-nav:before,html body .atlas-header .subject-nav:before{content:none;display:none}
@@ -92,17 +91,11 @@ html body .catalogue-path button{padding:0;color:var(--m-accent);font-size:13px;
 html body #catalogue-path{padding-left:0;margin-left:0;max-width:none}
 
 /* Reading page: white header, plain index, neutral examples. */
-html body .study-hero{background:var(--m-surface);border-bottom:1px solid var(--m-line)}
-html body .study-hero h1,html body #study-title{font-size:32px;font-weight:600;letter-spacing:-.01em}
-html body .study-facts{background:var(--m-page);border:1px solid var(--m-line);border-radius:8px;box-shadow:none}
-html body .study-facts a{color:var(--m-accent)}
+html body #study-title{font-size:32px;font-weight:600;letter-spacing:-.01em}
 html body .reading-number{display:none}
-html body .reading-index a{color:var(--m-muted);font-size:14px}
-html body .reading-index a:hover,html body .reading-index a[aria-current]{color:var(--m-accent)}
 html body .reading-section h2{font-size:22px;font-weight:600}
 html body .reading-section p{font-size:16px;line-height:1.7;color:var(--m-text);max-width:68ch}
 html body .reading-section aside,html body .reading-section .reading-example,html body .reading-section blockquote{background:var(--m-page);border-left:3px solid var(--m-accent);border-radius:0 6px 6px 0;color:var(--m-ink)}
-html body .practice-band{background:var(--m-surface);border-top:1px solid var(--m-line);border-bottom:1px solid var(--m-line)}
 html body .study-page>footer,html body .launch-page>footer{display:none}
 html body #study-back{color:var(--m-accent)}
 
@@ -137,30 +130,9 @@ html body .catalogue-search .search-shortcut kbd{font:12px var(--m-font);padding
 html body #main-menu:not(.home-on) .catalogue-search-frame{max-width:880px;margin:24px 0 0}
 html body #main-menu.home-on .experience-catalogue,html body #main-menu:not(.home-on) .home-dashboard{display:none}
 html body .home-dashboard{max-width:1200px;margin:0 auto}
-html body .home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 html body .home-col-title{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:0;border:0;background:none;font:500 15px var(--m-font);color:var(--m-muted);cursor:default}
-html body button.home-col-title{cursor:pointer}html body button.home-col-title:hover{color:var(--m-ink)}
-html body .home-list{list-style:none;margin:0;padding:0}
-html body .home-list li+li{border-top:1px solid var(--m-line)}
-html body .home-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 4px;border:0;background:none;text-align:left;cursor:pointer;color:var(--m-muted)}
-html body .home-row span{display:flex;flex-direction:column;gap:2px;min-width:0}
-html body .home-row strong{font-size:16px;font-weight:500;color:var(--m-ink)}
-html body .home-row small{font-size:13px;color:var(--m-muted)}
-html body .home-row:hover strong{color:var(--m-accent)}
-html body .home-assigned{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;padding:22px;border:1px solid var(--m-line);border-left:3px solid var(--m-signal);border-radius:8px;background:var(--m-surface);text-align:left;cursor:pointer}
-html body .home-assigned strong{font-size:18px;font-weight:600;color:var(--m-ink)}
-html body .home-assigned span{font-size:14px;color:var(--m-muted)}
-html body .home-assigned em{margin-top:12px;padding:8px 16px;border-radius:6px;background:var(--m-accent);color:#fff;font:600 14px var(--m-font)}
-html body .home-assigned:hover em{background:var(--m-accent-hover)}
-html body .home-progress{margin-top:56px}
-html body .home-progress-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
-html body .home-progress h2{margin:0;font-size:20px;font-weight:600}
-html body .home-demo-note{font-size:13px;color:var(--m-muted)}
-html body .home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-html body .home-stat{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--m-line);border-radius:8px;background:var(--m-surface)}
-html body .home-stat-label{font-size:14px;color:var(--m-muted)}
-html body .home-stat strong{font-size:28px;font-weight:600;color:var(--m-ink)}
-html body .home-stat small{font-size:13px;color:var(--m-muted)}
+html body button.home-col-title{cursor:pointer}
+html body button.home-col-title:hover{color:var(--m-ink)}
 @media (max-width:900px){html body .home-grid,html body .home-stats{grid-template-columns:1fr}html body #main-menu.menu-page{padding:8px 16px 48px}html body #main-menu.home-on #menu-title{font-size:30px}}
 html body #main-menu.home-on #menu-subtitle{max-width:none}
 html body .catalogue-search input::placeholder{color:var(--m-muted);opacity:1}
@@ -171,41 +143,18 @@ html body #main-menu.home-on .menu-hero{padding-top:24px}
 html body #main-menu.home-on .menu-kicker{display:none}
 @media (max-width:900px){html body #main-menu.home-on .home-banner{height:140px;margin-bottom:28px}}
 html body #main-menu.home-on .home-banner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;height:auto;min-height:200px;padding:32px 40px;box-sizing:border-box;color:#fff;text-align:left}
-html body .home-banner-role{display:block;font-size:14px;color:var(--m-on-deep-muted)}
 html body .home-banner h2{margin:6px 0 0;font-size:32px;font-weight:600;letter-spacing:-.01em;color:#fff}
 html body .home-banner p{margin:8px 0 0;font-size:16px;color:var(--m-on-deep)}
 @media (max-width:900px){html body #main-menu.home-on .home-banner{flex-direction:column;align-items:flex-start;min-height:0;height:auto;padding:24px}html body .home-banner h2{font-size:26px}}
 html body #main-menu.home-on .home-banner{position:relative;overflow:hidden;align-items:stretch;padding-bottom:0}
-html body .home-banner-copy{align-self:center;padding-bottom:32px}
-html body .home-banner-art{flex:none;align-self:flex-end;width:340px;line-height:0}
-html body .home-banner-art svg{display:block;width:100%;height:auto}
 @media (max-width:900px){html body .home-banner-art{display:none}html body .home-banner-copy{padding-bottom:0}html body #main-menu.home-on .home-banner{padding-bottom:24px}}
-html body .home-banner-art{-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
 html body #main-menu.home-on .home-banner{min-height:0;padding:22px 32px 0;margin-bottom:32px}
-html body .home-banner-copy{padding-bottom:22px}
 html body .home-banner h2{font-size:28px}
-html body .home-banner-art{width:250px}
 @media (max-width:900px){html body #main-menu.home-on .home-banner{padding:20px}html body .home-banner-copy{padding-bottom:0}html body .home-banner h2{font-size:24px}}
 /* Start page: active modules with progress bars and pending activities with review dates. */
-html body .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 html body .home-col-title{font-size:16px;font-weight:600;color:var(--m-ink)}
-html body .home-modules{display:flex;flex-direction:column;gap:12px}
-html body .home-modules li+li{border-top:0}
-html body .home-module{display:flex;flex-direction:column;gap:10px;width:100%;padding:18px 20px;border:1px solid var(--m-line);border-radius:8px;background:var(--m-surface);text-align:left;font:inherit;color:inherit;cursor:pointer}
-html body .home-module:hover{border-color:var(--m-line-strong)}
-html body .home-module:focus-visible,html body .home-activity:focus-visible{outline:2px solid var(--m-accent);outline-offset:2px}
-html body .home-module-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-html body .home-module-top strong{font-size:16px;font-weight:600;color:var(--m-ink)}
-html body .home-module-count{flex:none;font-size:14px;font-weight:500;color:var(--m-accent)}
-html body .home-module small{font-size:13px;color:var(--m-muted)}
 html body .home-bar{display:block;height:8px;border-radius:999px;background:var(--m-accent-soft);overflow:hidden}
 html body .home-bar span{display:block;height:100%;border-radius:inherit;background:var(--m-accent)}
-html body .home-activity{padding:14px 12px}
-html body .home-activity.is-next{border-left:3px solid var(--m-signal);padding-left:12px;background:var(--m-accent-tint)}
-html body .home-activity>span:first-child{flex:1}
-html body .home-due{flex:none;align-items:flex-end;text-align:right}
-html body .home-row .home-due strong{font-size:14px;font-weight:500}
-html body .home-empty{padding:14px 4px;font-size:14px;color:var(--m-muted)}
 @media (max-width:900px){html body .home-grid{grid-template-columns:1fr;gap:32px}}
 html body .home-col-title{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:0 0 12px;border-bottom:2px solid var(--m-ink);font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--m-ink)}
 html body .home-count{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--m-accent);color:#fff;font-size:14px;font-weight:600}
@@ -220,9 +169,6 @@ html body #main-menu.home-on .catalogue-search-frame{display:none}
 /* The banner carries the greeting and the way to the modules; the page title stays for screen readers only. */
 html body #main-menu.home-on .menu-hero-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html body #main-menu.home-on .menu-hero{padding:0}
-html body .home-banner .home-go-modules{display:inline-flex;margin-top:16px;padding:9px 18px;border:0;border-radius:8px;background:#fff;color:var(--m-deep);font:600 15px var(--m-font);cursor:pointer}
-html body .home-banner .home-go-modules:hover{background:var(--m-accent-soft)}
-html body .home-banner .home-go-modules:focus-visible{outline:2px solid #fff;outline-offset:3px}
 html body .atlas-header .nav-item[data-nav-filter="modules"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1.5'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1.5'/%3E%3Crect x='13' y='13' width='7' height='7' rx='1.5'/%3E%3C/svg%3E")}
 /* The banner spans the same width as the dashboard below it. */
 html body #main-menu.home-on .menu-hero{width:auto;max-width:1200px;margin-left:auto;margin-right:auto}
@@ -252,7 +198,8 @@ html body .module-card-next{font-size:13px;color:var(--m-muted)}
 html body #main-menu.modules-view .experience-catalogue{margin-top:36px}
 html body #main-menu.modules-view #catalogue-title{margin:0 0 16px;padding:0 0 12px;border-bottom:2px solid var(--m-ink);font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--m-ink)}
 html body #main-menu.modules-view #catalogue-title{display:block;flex:1 1 100%;width:100%}
-html body #main-menu.modules-view .catalogue-heading>div:first-child{flex:1 1 auto}html body #main-menu.modules-view .experience-list{max-width:none}
+html body #main-menu.modules-view .catalogue-heading>div:first-child{flex:1 1 auto}
+html body #main-menu.modules-view .experience-list{max-width:none}
 /* One module: breadcrumb, title and description, progress summary, then the classes in order. */
 html body .module-dashboard,html body #main-menu.module-on .experience-catalogue,html body #main-menu.module-view .catalogue-search-frame,html body #main-menu.module-view .menu-kicker{display:none}
 html body #main-menu.module-on .module-dashboard{display:block;max-width:1200px;margin:24px auto 0}
@@ -395,21 +342,16 @@ html body .class-reading-section figure svg,html body .class-reading-section fig
 html body .class-reading-section figcaption{background:none;padding:0;border:0;font-size:13px;color:var(--m-muted);margin-top:8px;text-align:center}
 /* Palette pass: every colour comes from the tokens above. Cards sit on a hairline shadow, the
    current place is tinted with the accent, and the yellow signal only marks (bars, dots), never fills. */
-html body :is(.home-module,.module-card,.class-row,.home-stat,.module-summary,.class-lab,.class-eval,#study-sections,.home-assigned,.experience-list,.supervisor-stats>div,.supervisor-table){box-shadow:var(--m-shadow)}
-html body :is(.home-module,.module-card,.class-row):hover{border-color:var(--m-line-strong);box-shadow:var(--m-shadow-raised)}
-html body :is(.home-module,.module-card,.class-row){transition:border-color .15s,box-shadow .15s}
 html body .atlas-header .nav-item.active{background:var(--m-accent-soft);color:var(--m-accent);font-weight:500}
 html body .atlas-header .nav-item.active::before{background:var(--m-accent)}
 html body .atlas-header .nav-item:hover:not(.active){background:var(--m-subtle)}
 html body .header-right .demo,html body .demo-entry-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--m-line);background:var(--m-surface);color:var(--m-muted);font-weight:500;border-radius:999px;padding:4px 11px}
 html body .header-right .demo::before,html body .demo-entry-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--m-signal);box-shadow:0 0 0 1px rgba(138,109,0,.25)}
-html body .home-activity.is-next,html body .class-row.is-next{background:var(--m-accent-tint)}
+html body .class-row.is-next{background:var(--m-accent-tint)}
 html body .home-bar{height:6px;background:var(--m-subtle)}
-html body :is(.home-count,.home-module-count,.module-card-count,.home-due,.class-status,.home-stat strong,.module-summary strong,.supervisor-stats strong,.supervisor-table td){font-variant-numeric:tabular-nums}
 html body .home-col-title,html body #main-menu.modules-view #catalogue-title,html body .class-part-title{border-bottom-width:1px;border-bottom-color:var(--m-line-strong)}
 html body .reading-section p,html body .class-reading-section p{color:var(--m-text)}
 html body .supervisor-stats strong{color:var(--m-ink)}
-html body .supervisor-table th{color:var(--m-muted);font-weight:600}
 html body .supervisor-head button{border-color:var(--m-line-strong);color:var(--m-accent)}
 html body .supervisor-head button:hover{border-color:var(--m-accent)}
 
@@ -588,3 +530,7 @@ html body .atlas-header .nav-item[data-nav-filter="seleccion"]{--icon:url("data:
 html body .atlas-header .nav-item[data-nav-filter="intro"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E")}
 html body .atlas-header .nav-item[data-nav-filter="equipo"]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='8' cy='9' r='3'/%3E%3Ccircle cx='16' cy='9' r='3'/%3E%3Cpath d='M2 20c0-3 2.7-5 6-5M22 20c0-3-2.7-5-6-5M9 20c0-2.4 1.3-4 3-4s3 1.6 3 4'/%3E%3C/svg%3E")}
 html body .atlas-header .nav-soon{margin-left:auto;padding:2px 7px;border-radius:980px;background:var(--u-fill);color:var(--m-muted);font-size:11px;font-weight:600}
+
+/* Reading example box and section titles: what the retired legacy sheets used to give them (F8). */
+html body .class-reading-section h2{line-height:1.25}
+html body .class-reading-section aside{margin:20px 0 0;padding:16px 20px;border-radius:0 12px 12px 0;font-size:17px;line-height:1.55;color:var(--m-text)}

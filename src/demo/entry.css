@@ -31,3 +31,18 @@ html body .demo-profile{border:1px solid var(--m-line);border-radius:6px;backgro
   html body .demo-entry-body{padding:28px 20px 22px}
   html body .demo-entry-body h1{font-size:28px}
 }
+
+/* Platform look: white card on the grouped background, profiles as a grouped list with coloured avatars. */
+html body .demo-entry-card{max-width:480px;border:0;border-radius:28px;box-shadow:var(--m-shadow-raised)}
+html body .demo-entry-body{padding:32px 24px 28px}
+html body .demo-entry-body h1{padding:0;border-bottom:0;font-size:34px;font-weight:700;letter-spacing:-.02em}
+html body .demo-entry-body>p{margin:6px 0 20px;font-size:17px;color:var(--m-muted)}
+html body .demo-entry-list{overflow:hidden;border-radius:22px;background:var(--m-page)}
+html body .demo-entry-list button{margin:0;min-height:64px;padding:0 16px;border:0;border-radius:0;background:var(--m-page);position:relative}
+html body .demo-entry-list button+button::before{content:'';position:absolute;top:0;left:74px;right:0;border-top:.5px solid var(--u-separator)}
+html body .demo-entry-list button:hover{background:var(--u-fill)}
+html body .demo-entry-list button:nth-child(1) .demo-avatar{background:linear-gradient(160deg,#3aa0ff,#0062d6)}
+html body .demo-entry-list button:nth-child(2) .demo-avatar{background:linear-gradient(160deg,#ff9f4a,#e66f00)}
+html body .demo-entry-list button:nth-child(3) .demo-avatar{background:linear-gradient(160deg,#8b80ff,#4a3fd9)}
+html body .demo-entry-chevron{stroke:var(--m-line-strong)}
+html body .demo-entry-badge{border-radius:980px;background:var(--u-fill);color:var(--m-muted);font-size:13px;font-weight:600;padding:6px 12px}

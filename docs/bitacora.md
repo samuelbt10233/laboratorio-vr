@@ -545,3 +545,9 @@ Formato:
 - Archivos: `src/portal-base.css` (nuevo), `src/atlas-theme.css`, `src/subjects-theme.css`, `src/workspace-theme.css` (borrados), `src/main.ts`, `src/essa-minimal.css`, `src/demo/supervisor.css`.
 - Validación: 161 pruebas y build correctos; tsc sin errores. En el navegador: acceso, las pantallas de los tres perfiles, módulo, las cuatro partes de una clase, «Antes de iniciar» y el laboratorio de electrónica, sin errores en consola. No se pudo iniciar el laboratorio a pantalla completa desde el panel de pruebas (el navegador no concede el gesto), igual que en `main`; se abrió con «Continuar en esta ventana». No se probó en Quest ni se revisaron los laboratorios 3D con la comparación de estilos.
 - Pendiente: nada de la guía. Siguientes pasos fuera de ella: rediseñar «Antes de iniciar» y el marco del laboratorio de electrónica con la paleta nueva y retirar `portal-base.css` y `style.css`; indicar el correo comercial de la landing (F7).
+
+## 2026-12-03 · Claude Code · Barra de la landing
+- Qué: a petición del responsable, la barra superior de `/landing/` ya no se desborda ni parte el texto de los botones (en ~1160 px «Entrar a la demo» se partía en tres líneas). La barra pasa a 1180 px de ancho máximo, los enlaces a 13 px con 16 px de separación, los botones no parten línea (`nowrap`) y se quita «Entrar a la demo» de la barra (sigue en el hero y en el cierre). Por debajo de 1200 px se ocultan los enlaces y quedan el logo y «Agendar demo».
+- Archivos: `landing/index.html`, `landing/landing.css`.
+- Validación: 161 pruebas y build correctos; sin desborde de la barra a 1210 y 1300 px.
+- Pendiente: nada.

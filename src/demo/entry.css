@@ -46,3 +46,5 @@ html body .demo-entry-list button:nth-child(2) .demo-avatar{background:linear-gr
 html body .demo-entry-list button:nth-child(3) .demo-avatar{background:linear-gradient(160deg,#8b80ff,#4a3fd9)}
 html body .demo-entry-chevron{stroke:var(--m-line-strong)}
 html body .demo-entry-badge{border-radius:980px;background:var(--u-fill);color:var(--m-muted);font-size:13px;font-weight:600;padding:6px 12px}
+html body .demo-entry-landing{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-top:.5px solid var(--u-separator);background:var(--m-page);color:var(--u-link);font-size:17px;font-weight:500;text-decoration:none}
+html body .demo-entry-landing:hover{background:var(--u-fill)}

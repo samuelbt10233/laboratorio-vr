@@ -17,12 +17,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 .cap-gray{background:var(--fill);color:var(--ink)}.cap-gray:hover{background:rgba(120,120,128,.2)}
 .cap-white{background:#fff;color:#0058b8}.cap-white:hover{background:#f5f5f7}
 /* Nav */
-.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(1024px,calc(100% - 24px));border-radius:980px;padding:6px 8px 6px 18px}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(1180px,calc(100% - 24px));border-radius:980px;padding:6px 8px 6px 18px}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;letter-spacing:-.02em;white-space:nowrap}.logo:hover{text-decoration:none}
 .logo-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(160deg,#3aa0ff,#0062d6)}.logo-mark svg{width:14px;height:14px;fill:#fff}
 .navlinks{display:flex;gap:16px;font-size:13px}.navlinks a{color:var(--ink);white-space:nowrap}
-.nav-actions{display:flex;gap:6px}.nav-actions .cap{min-height:36px;padding:0 16px;font-size:14px}
+.nav-actions{display:flex;flex:none;gap:6px}.nav-actions .cap{min-height:36px;padding:0 16px;font-size:14px;white-space:nowrap}
 /* Type */
 .h-xl{font-size:80px;line-height:1.04;font-weight:700;letter-spacing:-.03em}
 .h-l{font-size:60px;line-height:1.06;font-weight:700;letter-spacing:-.028em}
@@ -148,8 +148,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 @media (max-width:900px){.window{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:40px}.chip-b{top:auto;bottom:24px;right:24px}.chip-c{display:none}}
 @media (max-width:760px){
   .h-xl{font-size:46px}.h-l{font-size:36px}.navlinks{display:none}.sec{padding:72px 20px}.tile,.tile-d{padding:24px}.grid2{grid-template-columns:1fr}
-  .hero{padding-top:110px}.kicker{font-size:17px}.lede{font-size:19px}.result{padding:28px}.result-t{font-size:26px}.two,.assign-grid{grid-template-columns:1fr}.nav-enter{display:none}
+  .hero{padding-top:110px}.kicker{font-size:17px}.lede{font-size:19px}.result{padding:28px}.result-t{font-size:26px}.two,.assign-grid{grid-template-columns:1fr}
   .hero-shot{aspect-ratio:4/5;border-radius:28px}.chip-a{left:12px;right:12px;top:12px;max-width:none}.chip-b{left:12px;right:12px;bottom:12px;max-width:none}
   .map-card{padding:18px}.change{padding:24px}
 }
-@media (max-width:1040px){.navlinks{display:none}}
+@media (max-width:1200px){.navlinks{display:none}}

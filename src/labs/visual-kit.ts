@@ -57,13 +57,13 @@ export function lightFromSurroundings(scene:Scene,meshes:Mesh[],at:{x:number;y:n
 }
 export interface Cinematic {pipeline:DefaultRenderingPipeline;focus(distance:number,aperture?:number):void}
 /** Film-like finish for the camera: tone mapping, soft bloom, contact shadows from ambient occlusion, grain, vignette and depth of field. */
-export function applyCinematic(scene:Scene,camera:Camera,{occlusion=true}:{occlusion?:boolean}={}):Cinematic{
+export function applyCinematic(scene:Scene,camera:Camera,{occlusion=true,exposure=1.3}:{occlusion?:boolean;exposure?:number}={}):Cinematic{
   const pipeline=new DefaultRenderingPipeline('cinematic',true,scene,[camera]);
   pipeline.samples=4;pipeline.fxaaEnabled=false;
   pipeline.bloomEnabled=true;pipeline.bloomThreshold=.85;pipeline.bloomWeight=.28;pipeline.bloomKernel=64;pipeline.bloomScale=.5;
   pipeline.sharpenEnabled=true;pipeline.sharpen.edgeAmount=.18;
   pipeline.grainEnabled=true;pipeline.grain.intensity=5;pipeline.grain.animated=true;
-  const ip=pipeline.imageProcessing;ip.toneMappingEnabled=true;ip.toneMappingType=ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=1.3;ip.contrast=1.18;
+  const ip=pipeline.imageProcessing;ip.toneMappingEnabled=true;ip.toneMappingType=ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=exposure;ip.contrast=1.18;
   ip.vignetteEnabled=true;ip.vignetteWeight=2.4;ip.vignetteStretch=.4;ip.vignetteColor=new Color4(.02,.03,.04,0);ip.vignetteBlendMode=ImageProcessingConfiguration.VIGNETTEMODE_MULTIPLY;
   pipeline.depthOfFieldEnabled=true;pipeline.depthOfFieldBlurLevel=1;pipeline.depthOfField.focalLength=50;pipeline.depthOfField.fStop=8;pipeline.depthOfField.focusDistance=9000;pipeline.depthOfField.lensSize=50;
   if(occlusion){const ssao=new SSAO2RenderingPipeline('contact shadows',scene,{ssaoRatio:.5,blurRatio:1},[camera]);ssao.radius=1.6;ssao.totalStrength=.9;ssao.base=.1;ssao.expensiveBlur=true;ssao.samples=16;ssao.maxZ=60;}

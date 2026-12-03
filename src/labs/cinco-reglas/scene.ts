@@ -170,11 +170,11 @@ export function buildPoleScene(scene:Scene):PoleScene{
   showAll(groundCables,false);showAll(clamps,false);showAll(placedCones,false);showAll(tape,false);
 
   // Arc flash: a light, a glowing core, sparks and a scorch mark at the middle phase.
-  const glow=new GlowLayer('arc glow',scene,{mainTextureSamples:2});glow.intensity=1.4;
+  const glow=new GlowLayer('arc glow',scene,{mainTextureSamples:2});glow.intensity=.7;
   const flashMat=new StandardMaterial('arc core',scene);flashMat.emissiveColor=hex('#cfe6ff');flashMat.disableLighting=true;
-  const flash=add(MeshBuilder.CreateSphere('arc core',{diameter:.5,segments:12},scene),flashMat,0,LINE_Y-.05,LINE_Z-.08);flash.isVisible=false;glow.addIncludedOnlyMesh(flash);
+  const flash=add(MeshBuilder.CreateSphere('arc core',{diameter:.26,segments:12},scene),flashMat,0,LINE_Y-.05,LINE_Z-.08);flash.isVisible=false;glow.addIncludedOnlyMesh(flash);
   const scorch=add(MeshBuilder.CreateSphere('scorch',{diameter:.09,segments:8},scene),mat('scorch','#111'),0,LINE_Y-.04,LINE_Z-.03);scorch.isVisible=false;
-  const arcLight=new PointLight('arc light',new Vector3(0,LINE_Y-.1,LINE_Z-.3),scene);arcLight.diffuse=hex('#d8ecff');arcLight.intensity=0;arcLight.range=40;
+  const arcLight=new PointLight('arc light',new Vector3(0,LINE_Y-.1,LINE_Z-.3),scene);arcLight.diffuse=hex('#d8ecff');arcLight.intensity=0;arcLight.range=18;
   const spark=new DynamicTexture('spark',{width:64,height:64},scene,true);{const ctx=spark.getContext() as CanvasRenderingContext2D,g=ctx.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,214,140,.9)');g.addColorStop(1,'rgba(255,140,40,0)');ctx.fillStyle=g;ctx.fillRect(0,0,64,64);spark.hasAlpha=true;spark.update();}
   const sparks=new ParticleSystem('arc sparks',400,scene);sparks.particleTexture=spark;sparks.emitter=new Vector3(0,LINE_Y-.05,LINE_Z-.08);
   sparks.minEmitBox=new Vector3(-.05,-.05,-.05);sparks.maxEmitBox=new Vector3(.05,.05,.05);sparks.color1=new Color4(1,.95,.8,1);sparks.color2=new Color4(1,.6,.2,1);sparks.colorDead=new Color4(.4,.1,0,0);
@@ -236,7 +236,7 @@ export function buildPoleScene(scene:Scene):PoleScene{
       (detLamp.material as PBRMaterial).emissiveColor=verified?hex('#2fae55'):Color3.Black();
       if(arcTime>=0){
         arcTime+=seconds;const live=arcTime<1.1,flicker=live?.55+.45*Math.random():0;
-        flash.isVisible=live;flash.scaling.setAll(1+flicker*1.6);arcLight.intensity=live?60*flicker:Math.max(0,arcLight.intensity-seconds*80);
+        flash.isVisible=live;flash.scaling.setAll(.8+flicker*.9);arcLight.intensity=live?14*flicker:Math.max(0,arcLight.intensity-seconds*40);
       }
       for(const id of Object.keys(hot) as RuleAction[]){const h=hot[id]!;
         const pulse=hintOn&&hintAction===id?.35+.35*Math.sin(clock*6):0;

@@ -1,4 +1,4 @@
-import { Color3, Color4, DirectionalLight, DynamicTexture, HemisphericLight, Mesh, MeshBuilder, StandardMaterial, TransformNode, Vector3, type Scene } from '@babylonjs/core';
+import { Color3, Color4, DirectionalLight, DynamicTexture, HemisphericLight, Mesh, MeshBuilder, ShadowGenerator, StandardMaterial, TransformNode, Vector3, type Scene } from '@babylonjs/core';
 import type { Part } from './circuit';
 import { createLabEnvironment } from './lab-environment';
 /** Look of the electronics laboratory: lights, table and components. It holds no circuit logic or interaction. */
@@ -7,9 +7,11 @@ export function createLabArt(scene:Scene,tableRoot:TransformNode){
   // Soft illumination and matte surfaces preserve contrast when viewed from above.
   new HemisphericLight('sky',new Vector3(0,1,0),scene).intensity=.65;
   const light=new DirectionalLight('sun',new Vector3(-1,-3,1),scene);light.intensity=.55;
+  // Soft shadows under each component settle them on the board; labels and screens do not cast.
+  const shadows=new ShadowGenerator(2048,light);shadows.usePercentageCloserFiltering=true;shadows.filteringQuality=ShadowGenerator.QUALITY_MEDIUM;shadows.bias=.002;shadows.normalBias=.02;shadows.darkness=.35;
   function material(name:string,color:string,emissive=false){const m=new StandardMaterial(name,scene);m.diffuseColor=Color3.FromHexString(color);m.specularColor=Color3.Black();if(emissive)m.emissiveColor=Color3.FromHexString(color).scale(.45);return m;}
   const boardMat=material('board','#243c46'), bodyMat=material('instrument','#dce4df'), darkMat=material('dark','#17262e'), metal=material('terminal','#e3c477',true), red=material('positive','#ed916d'), teal=material('wire','#75d4bd',true), ink=material('ink','#5e8895');
-  const board=MeshBuilder.CreateBox('board',{width:11.2,depth:6.5,height:.25},scene);board.parent=tableRoot;board.position.y=-.2;board.material=boardMat;board.isPickable=false;
+  const board=MeshBuilder.CreateBox('board',{width:11.2,depth:6.5,height:.25},scene);board.parent=tableRoot;board.position.y=-.2;board.material=boardMat;board.isPickable=false;board.receiveShadows=true;
   // One merged mesh: as separate spheres the grid alone costs 252 draw calls.
   const gridDots:Mesh[]=[];for(let x=-5;x<=5;x+=.5)for(let z=-2.75;z<=2.75;z+=.5){const dot=MeshBuilder.CreateSphere('grid',{diameter:.025,segments:4},scene);dot.position.set(x,-.061,z);gridDots.push(dot);}
   const grid=Mesh.MergeMeshes(gridDots,true,true)!;grid.name='grid';grid.parent=tableRoot;grid.material=ink;grid.isPickable=false;
@@ -83,6 +85,8 @@ export function createLabArt(scene:Scene,tableRoot:TransformNode){
       label('+',root,.21,.22,.667,-.08,'#bc634a').position.x=-.73;
       label('−',root,.21,.22,.667,-.08).position.x=.73;
     }
+    for(const mesh of root.getChildMeshes())if(mesh.material instanceof StandardMaterial&&!mesh.material.diffuseTexture)shadows.addShadowCaster(mesh);
+    shadows.addShadowCaster(body);
     return body;
   }
   const environment=createLabEnvironment(scene,tableRoot.parent as TransformNode,tableRoot,material);

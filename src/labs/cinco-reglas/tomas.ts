@@ -7,7 +7,7 @@ export const shots:Shot[]=[
   {key:'2',name:'poste',target:[0,7.4,5.8],alpha:Q+.42,beta:1.43,radius:6.8,fov:.9,focus:6.8,fStop:2.8},
   {key:'3',name:'cortacircuitos',target:[0,7.85,5.8],alpha:Q-.62,beta:1.5,radius:3.7,fov:.8,focus:3.7,fStop:2},
   {key:'4',name:'equipos',target:[.5,.18,3.7],alpha:Q+.62,beta:1.22,radius:3.4,fov:.85,focus:3.4,fStop:2.4},
-  {key:'5',name:'arco',target:[0,9.2,6],alpha:Q-.14,beta:1.5,radius:4.6,fov:.85,focus:4.6,fStop:2.8},
+  {key:'5',name:'arco',target:[0,9,6],alpha:Q+.6,beta:1.5,radius:6.5,fov:.85,focus:6.5,fStop:2.8},
   {key:'6',name:'camion',target:[5.2,1.7,11.2],alpha:Q-.95,beta:1.38,radius:9,fov:.85,focus:9,fStop:3.5},
 ];
 const ease=(t:number)=>t*t*(3-2*t);

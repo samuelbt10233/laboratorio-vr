@@ -1,7 +1,7 @@
 /* Competence map: heat map of people by competence, one detail card and the risk by competence. */
 html body #main-menu.comp-on>.menu-hero,html body #main-menu.comp-on>.getting-started,html body #main-menu.comp-on>.home-help,html body #main-menu.comp-on>footer,html body #main-menu.comp-on .catalogue-search-frame,html body #main-menu.comp-on .experience-catalogue,html body #main-menu.comp-on #home-dashboard,html body #main-menu.comp-on #modules-dashboard,html body #main-menu.comp-on #module-dashboard,html body #main-menu.comp-on #crew-dashboard{display:none!important}
 html body #main-menu.comp-on .catalogue-band{padding-top:16px!important}
-html body .competencias-dashboard{width:100%;max-width:1240px;margin:0 auto;padding-bottom:30px}
+html body .competencias-dashboard{width:100%;max-width:1440px;margin:0 auto;padding-bottom:30px}
 html body .competencias-dashboard[hidden]{display:none!important}
 html body .cm-head{margin:18px 0 0}
 html body .cm-kicker{font-size:15px;font-weight:600;color:var(--m-muted);text-transform:uppercase;letter-spacing:.02em}

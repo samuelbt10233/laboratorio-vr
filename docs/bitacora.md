@@ -546,8 +546,17 @@ Formato:
 - Validación: 161 pruebas y build correctos; tsc sin errores. En el navegador: acceso, las pantallas de los tres perfiles, módulo, las cuatro partes de una clase, «Antes de iniciar» y el laboratorio de electrónica, sin errores en consola. No se pudo iniciar el laboratorio a pantalla completa desde el panel de pruebas (el navegador no concede el gesto), igual que en `main`; se abrió con «Continuar en esta ventana». No se probó en Quest ni se revisaron los laboratorios 3D con la comparación de estilos.
 - Pendiente: nada de la guía. Siguientes pasos fuera de ella: rediseñar «Antes de iniciar» y el marco del laboratorio de electrónica con la paleta nueva y retirar `portal-base.css` y `style.css`; indicar el correo comercial de la landing (F7).
 
-## 2026-12-03 · Claude Code · Barra de la landing
-- Qué: a petición del responsable, la barra superior de `/landing/` ya no se desborda ni parte el texto de los botones (en ~1160 px «Entrar a la demo» se partía en tres líneas). La barra pasa a 1180 px de ancho máximo, los enlaces a 13 px con 16 px de separación, los botones no parten línea (`nowrap`) y se quita «Entrar a la demo» de la barra (sigue en el hero y en el cierre). Por debajo de 1200 px se ocultan los enlaces y quedan el logo y «Agendar demo».
-- Archivos: `landing/index.html`, `landing/landing.css`.
-- Validación: 161 pruebas y build correctos; sin desborde de la barra a 1210 y 1300 px.
+## 2026-12-03 · Claude Code · Inicio y páginas del portal en pantallas anchas
+- Qué: a petición del responsable, el inicio del técnico aprovecha las pantallas anchas y, en las estrechas, se apila en vertical para no saturar la vista.
+  - **Ancho:** las páginas del portal pasan de 1240 a 1560 px de ancho máximo y el inicio, de 1020 a 1440 px; los paneles de empresa y el mapa de competencias, de 1240 a 1440 px.
+  - **Inicio por el ancho real** (consultas de contenedor sobre `.home-dashboard`, no por el ancho de la ventana, porque la barra lateral resta espacio): con 760 px o más, tres widgets en fila; con 1000 px o más, «Mis módulos» y «Esta semana» lado a lado (reparto 1,1 a 1); con 1200 px o más, más aire y el anillo de avance más grande. Por debajo de 760 px, los widgets y las listas van en una sola columna, el botón «Continuar clase» ocupa todo el ancho y la tarjeta de práctica gana altura.
+  - **Módulos:** las tarjetas pasan de dos columnas fijas a tantas como quepan (mínimo 380 px; en 2000 px, tres).
+- Archivos: `src/essa-minimal.css`, `src/demo/empresa.css`, `src/demo/competencias.css`.
+- Validación: 161 pruebas y build correctos. En el navegador, a 2000 px el inicio ocupa 1440 px con tres widgets y dos listas, y los módulos van en tres columnas; a 1100 px (contenedor de 689 px) y a 375 px el inicio va en una columna, sin desplazamiento horizontal. No se revisaron a 2000 px la cuadrilla, el mapa ni el resumen de empresa, y no se probó en Quest.
+- Pendiente: revisar el resto de pantallas en pantallas anchas si el responsable lo pide.
+
+## 2026-12-03 · Claude Code · Inicio sin la captura del laboratorio
+- Qué: a petición del responsable, el inicio del técnico ya no muestra la tarjeta «Próxima práctica» con la captura del laboratorio 3D. Quedan dos widgets (avance del primer módulo y minutos en el laboratorio), en dos columnas a partir de 760 px de ancho útil y en una por debajo. La próxima práctica sigue visible en «Esta semana» y en el botón «Continuar clase».
+- Archivos: `src/demo/home.ts`, `src/essa-minimal.css` (se borran las reglas `.hm-practice` y `.hm-glass`). La imagen `public/img/3d-cortacircuitos.png` se conserva porque la usa la landing.
+- Validación: 161 pruebas y build correctos; en el navegador el inicio muestra 2 widgets sin la tarjeta y sin desplazamiento horizontal.
 - Pendiente: nada.

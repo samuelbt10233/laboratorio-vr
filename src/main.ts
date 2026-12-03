@@ -424,6 +424,7 @@ function showClassPage(index:number,opening=false){
   });
   $('#class-topic-count').textContent=current.part==='reading'?`Tema ${current.section!+1} de ${articles.length}`:'';
   $('#class-page-count').textContent=`Página ${classPage+1} de ${classPageList.length}`;
+  $('#class-dots').replaceChildren(...classPageList.map((_,i)=>{const dot=document.createElement('span');if(i===classPage)dot.className='is-current';else if(i<classPage)dot.className='is-seen';return dot;}));
   $<HTMLButtonElement>('#class-prev').disabled=classPage===0;
   $('#class-next').textContent=nextLabel(classPageList,classPage)??'Volver al módulo';
   window.scrollTo({top:0,behavior:'auto'});

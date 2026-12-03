@@ -413,3 +413,49 @@ html body .supervisor-stats strong{color:var(--m-ink)}
 html body .supervisor-table th{color:var(--m-muted);font-weight:600}
 html body .supervisor-head button{border-color:var(--m-line-strong);color:var(--m-accent)}
 html body .supervisor-head button:hover{border-color:var(--m-accent)}
+
+/* Platform structure (docs/diseno/guia-implementacion.md §4): floating glass sidebar, quiet top bar, capsule buttons. */
+html body .glass,html body .atlas-header{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:var(--u-glass-shadow)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body .glass,html body .atlas-header{background:rgba(255,255,255,.94)}}
+html body .atlas-header{position:fixed;inset:10px auto 10px 10px;width:280px;height:auto;min-height:0;padding:14px 10px;border-radius:26px;gap:6px;overflow-y:auto}
+html body:not(.in-lab) .app-content{margin-left:300px;width:calc(100% - 300px)}
+html body .atlas-header .brand{height:auto;min-height:0;padding:6px 12px 12px;border-bottom:0;gap:10px}
+html body .atlas-header .brand-symbol{width:32px;height:32px;border-radius:9px;background:linear-gradient(160deg,#3aa0ff,#0062d6)!important;color:#fff!important;font-size:17px;font-weight:700}
+html body .atlas-header .sidebar-brand-name{font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--m-ink)}
+html body .atlas-header .atlas-search{margin:0 4px 8px;min-height:38px;padding:0 10px;border:0;border-radius:12px;background:var(--u-fill);font-size:17px;color:var(--u-faint)}
+html body .atlas-header .atlas-search kbd{display:none}
+html body .portal-nav-label{padding:16px 12px 4px;font-size:13px;font-weight:600;color:var(--m-muted)}
+html body .atlas-header .nav-item,html body .atlas-header .subject-nav{position:relative;min-height:44px;padding:0 12px;border-radius:12px;font-size:17px;color:var(--m-ink)}
+html body .atlas-header .nav-item::before,html body .atlas-header .nav-item[data-nav-filter]::before,html body .atlas-header #welcome-nav::before{width:22px;height:22px;background:var(--u-blue);-webkit-mask-size:22px;mask-size:22px}
+html body .atlas-header .nav-item:hover:not(.active){background:var(--u-fill)}
+html body .atlas-header .nav-item.active{background:rgba(0,136,255,.12);color:var(--u-link);font-weight:600}
+html body .atlas-header .nav-item.active::before{background:var(--u-blue)}
+/* Modules: a coloured square with a white glyph, as in the mockup. */
+html body .atlas-header .subject-nav{padding-left:12px;font-size:17px;color:var(--m-ink)}
+html body .atlas-header .subject-nav::before{width:30px;height:30px;border-radius:8px;background:var(--u-orange);-webkit-mask:none;mask:none}
+html body .atlas-header .subject-nav::after{content:'';position:absolute;left:21px;top:50%;width:16px;height:16px;margin-top:-8px;background:#fff;-webkit-mask:var(--icon) center/16px no-repeat;mask:var(--icon) center/16px no-repeat}
+html body .atlas-header .subject-nav:nth-of-type(5n+2)::before{background:var(--u-blue)}
+html body .atlas-header .subject-nav:nth-of-type(5n+3)::before{background:var(--u-indigo)}
+html body .atlas-header .subject-nav:nth-of-type(5n+4)::before{background:var(--u-green)}
+html body .atlas-header .subject-nav:nth-of-type(5n+5)::before{background:var(--u-cyan)}
+html body .atlas-header .subject-nav.active{background:rgba(0,136,255,.12);color:var(--u-link);font-weight:600}
+/* Signed-in profile at the foot of the sidebar; it reopens the access screen. */
+html body .atlas-header .demo-profile{order:9;margin-top:auto;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border:0;border-radius:14px;background:transparent;text-align:left;cursor:pointer;color:var(--m-ink)}
+html body .atlas-header .demo-profile:hover{background:var(--u-fill);color:var(--m-ink)}
+html body .atlas-header .demo-profile .demo-avatar{width:36px;height:36px;background:linear-gradient(160deg,#a9d3ff,#5aa8ff)}
+html body .atlas-header .demo-profile strong{display:block;font-size:15px;font-weight:600}
+html body .atlas-header .demo-profile small{display:block;margin-top:1px;font-size:13px;font-weight:400;color:var(--m-muted)}
+/* Top bar: no chrome, the demo label as a grey capsule. */
+html body .app-topbar{height:auto;min-height:64px;padding:18px 36px 0;background:transparent;border-bottom:0}
+html body .header-right .demo{border:0;background:var(--u-fill);color:var(--m-muted);font-size:13px;font-weight:600;padding:6px 12px}
+html body .back-menu{min-height:44px;padding:0 20px;border:0;border-radius:980px;background:var(--u-fill);color:var(--m-ink);font-size:15px;font-weight:500}
+@media (max-width:760px){
+  html body .atlas-header{position:relative;inset:auto;width:auto;margin:10px 10px 0;padding:10px}
+  html body:not(.in-lab) .app-content{margin-left:0;width:100%}
+  html body .atlas-header nav{display:flex;flex-direction:row;flex-wrap:wrap}
+  html body .atlas-header #laboratory-nav,html body .atlas-header .atlas-search,html body .portal-nav-label{display:none}
+  html body .atlas-header .brand{padding:2px 10px 8px}
+  html body .atlas-header .nav-item{flex:1 1 auto;justify-content:center}
+  html body .atlas-header .demo-profile{margin-top:4px}
+  html body .app-topbar{padding:12px 20px 0}
+}

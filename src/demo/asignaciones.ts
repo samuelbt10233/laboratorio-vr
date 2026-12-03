@@ -22,12 +22,6 @@ const PLAN:Record<string,{days:number;done?:boolean}>={
   'fundamentos-potencia':{days:8},
   'fundamentos-alterna':{days:12},
   'fundamentos-multimetro':{days:15},
-  'finanzas-presupuesto':{days:2},
-  'finanzas-credito':{days:6},
-  'finanzas-fraudes':{days:9},
-  'complementaria-digital':{days:4},
-  'complementaria-empleabilidad':{days:8},
-  'complementaria-emprendimiento':{days:12},
 };
 /** A class is completed when its lab saved a passed result or, without a lab, when its evaluation was passed. */
 export function classCompleted(classId:string){return getLearningContent(classId).labId?!!resultFor(classId)?.aprobado:evaluationPassed(classId);}

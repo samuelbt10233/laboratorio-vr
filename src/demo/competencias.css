@@ -1,0 +1,65 @@
+/* Competence map: heat map of people by competence, one detail card and the risk by competence. */
+html body #main-menu.comp-on>.menu-hero,html body #main-menu.comp-on>.getting-started,html body #main-menu.comp-on>.home-help,html body #main-menu.comp-on>footer,html body #main-menu.comp-on .catalogue-search-frame,html body #main-menu.comp-on .experience-catalogue,html body #main-menu.comp-on #home-dashboard,html body #main-menu.comp-on #modules-dashboard,html body #main-menu.comp-on #module-dashboard,html body #main-menu.comp-on #crew-dashboard{display:none!important}
+html body #main-menu.comp-on .catalogue-band{padding-top:16px!important}
+html body .competencias-dashboard{width:100%;max-width:1440px;margin:0 auto;padding-bottom:30px}
+html body .competencias-dashboard[hidden]{display:none!important}
+html body .cm-head{margin:18px 0 0}
+html body .cm-kicker{font-size:15px;font-weight:600;color:var(--m-muted);text-transform:uppercase;letter-spacing:.02em}
+html body .cm-head h2{margin:2px 0 0;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+html body .cm-card{padding:20px 22px;border-radius:24px;background:var(--m-surface);min-width:0;box-sizing:border-box}
+html body .cm-body{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;align-items:flex-start}
+html body .cm-map{flex:999 1 640px}
+html body .cm-detail{flex:1 1 340px}
+html body .cm-scroll{overflow-x:auto}
+html body .cm-grid{min-width:680px}
+html body .cm-row{display:grid;grid-template-columns:190px repeat(7,minmax(0,1fr));gap:6px;align-items:center;padding:3px 0;border-radius:14px}
+html body .cm-row.is-focus{background:rgba(0,136,255,.07)}
+html body .cm-heads{align-items:end;padding-bottom:10px}
+html body .cm-th{font-size:12px;font-weight:600;color:var(--m-muted);text-align:center;line-height:1.2}
+html body .cm-who{display:flex;align-items:center;gap:10px;padding-left:6px;min-width:0}
+html body .cm-who strong{display:block;font-size:15px;font-weight:600}
+html body .cm-who small,html body .cm-detail-who small{display:block;font-size:12px;color:var(--m-muted)}
+html body .cm-avatar{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-size:12px;font-weight:600}
+html body .cm-avatar-lg{width:48px;height:48px;font-size:17px}
+html body .cm-cell{display:grid;place-items:center;height:40px;border-radius:10px;font-size:12px;font-weight:700}
+html body .cm-cell.lv4,html body .cm-swatch.lv4{background:var(--u-green);color:#fff}
+html body .cm-cell.lv3,html body .cm-swatch.lv3{background:rgba(52,199,89,.35);color:var(--m-ink)}
+html body .cm-cell.lv2,html body .cm-swatch.lv2{background:#ffd60a;color:var(--m-ink)}
+html body .cm-cell.lv1,html body .cm-swatch.lv1{background:var(--u-red);color:#fff}
+html body .cm-cell.lv0,html body .cm-swatch.lv0{background:rgba(120,120,128,.14);color:var(--m-muted)}
+html body .cm-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--m-text)}
+html body .cm-legend span{display:flex;align-items:center;gap:6px}
+html body .cm-swatch{display:block;width:14px;height:14px;border-radius:4px}
+html body .cm-how{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--m-page)}
+html body .cm-how summary{font-size:15px;font-weight:600;color:var(--u-link);cursor:pointer}
+html body .cm-how summary em{margin-left:8px;padding:2px 8px;border-radius:980px;background:var(--m-signal-soft);color:var(--m-signal-ink);font-size:12px;font-style:normal;font-weight:600}
+html body .cm-how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px;font-size:14px;line-height:1.45;color:var(--m-text)}
+html body .cm-how-grid b{color:var(--m-ink)}
+html body .cm-detail-who{display:flex;align-items:center;gap:12px}
+html body .cm-detail-who strong{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+html body .cm-detail-who small{font-size:15px}
+html body .cm-gap{margin-top:18px;padding:14px;border-radius:18px;background:rgba(255,56,60,.08)}
+html body .cm-gap-label{font-size:13px;font-weight:600;color:var(--m-bad)}
+html body .cm-gap strong{display:block;margin-top:2px;font-size:17px;font-weight:600}
+html body .cm-gap p{margin:4px 0 0;font-size:15px;line-height:1.4;color:var(--m-text)}
+html body .cm-label-up{margin:20px 0 8px;font-size:13px;font-weight:600;color:var(--m-muted);text-transform:uppercase}
+html body .cm-trend{display:flex;align-items:flex-end;gap:6px;height:70px}
+html body .cm-trend span{flex:1;border-radius:5px;background:rgba(255,56,60,.3)}
+html body .cm-trend span.is-late{background:var(--u-red)}
+html body .cm-plan{list-style:none;margin:0;padding:0;overflow:hidden;border-radius:18px;background:var(--m-page)}
+html body .cm-plan li{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:15px}
+html body .cm-plan li+li::before{content:'';position:absolute;top:0;left:14px;right:0;border-top:.5px solid var(--u-separator)}
+html body .cm-plan li>span:first-child{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--u-blue);color:#fff;font-size:13px;font-weight:600}
+html body .cm-plan li>span.is-warn{background:var(--u-orange-ink)}
+html body .cm-risk{margin-top:16px}
+html body .cm-risk h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em}
+html body .cm-risk p{margin:4px 0 16px;font-size:15px;color:var(--m-muted)}
+html body .cm-risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 32px}
+html body .cm-risk-row{display:flex;align-items:center;gap:12px}
+html body .cm-risk-name{flex:none;width:130px;font-size:15px;font-weight:500}
+html body .cm-risk-bar{flex:1;height:10px;border-radius:5px;background:rgba(120,120,128,.14)}
+html body .cm-risk-bar span{display:block;height:100%;border-radius:5px;background:var(--u-yellow)}
+html body .cm-risk-bar span.is-mid{background:var(--u-orange)}
+html body .cm-risk-bar span.is-high{background:var(--u-red)}
+html body .cm-risk-pct{flex:none;width:40px;text-align:right;font-size:13px;font-weight:600;color:var(--m-text)}
+@media (max-width:760px){html body .cm-head h2{font-size:30px}}

@@ -9,9 +9,11 @@ createServer(async (request,response)=>{
   if(request.method!=='GET' && request.method!=='HEAD'){response.writeHead(405);response.end();return;}
   try {
     const pathname=decodeURIComponent(new URL(request.url,'http://localhost').pathname);
-    const file=resolve(root,pathname==='/'?'index.html':`.${pathname}`);
+    const file=resolve(root,pathname.endsWith('/')?`.${pathname}index.html`:`.${pathname}`);
     if(!file.startsWith(root.endsWith(sep)?root:root+sep)){response.writeHead(403);response.end();return;}
     const info=await stat(file);
+    // A folder without its trailing slash (`/landing`) goes to the folder's own page.
+    if(info.isDirectory()&&!pathname.endsWith('/')){response.writeHead(301,{Location:`${pathname}/`});response.end();return;}
     if(!info.isFile())throw new Error('Not a file');
     response.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream','Content-Length':info.size,'X-Content-Type-Options':'nosniff','Cache-Control':file.includes(`${sep}assets${sep}`)?'public, max-age=31536000, immutable':'no-cache'});
     if(request.method==='HEAD')response.end();else createReadStream(file).pipe(response);

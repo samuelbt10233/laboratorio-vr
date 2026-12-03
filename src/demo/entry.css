@@ -1,7 +1,7 @@
 /* Sign-in: one centred card with the start page's dark band on top and the profiles as the way in. */
 html body .demo-entry{position:fixed;inset:0;z-index:10000;overflow:auto;display:grid;place-items:center;padding:24px 16px;background:var(--m-page);color:var(--m-ink);font-family:var(--m-font)}
 html body .demo-entry[hidden]{display:none}
-html body .demo-entry-card{width:100%;max-width:480px;border:1px solid var(--m-line);border-radius:16px;background:var(--m-surface);overflow:hidden;box-shadow:0 12px 32px rgba(23,36,43,.06)}
+html body .demo-entry-card{width:100%;max-width:480px;border:1px solid var(--m-line);border-radius:16px;background:var(--m-surface);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.06)}
 html body .demo-entry-head{position:relative;display:flex;align-items:center;gap:28px;min-height:112px;padding:0 28px;background:var(--m-deep);color:#fff}
 html body .demo-entry-brand{display:flex;flex-direction:column;font-size:20px;font-weight:600;line-height:1.1;color:#fff}
 html body .demo-entry-brand span{font-size:14px;font-weight:400;color:var(--m-on-deep-muted)}
@@ -31,13 +31,20 @@ html body .demo-profile{border:1px solid var(--m-line);border-radius:6px;backgro
   html body .demo-entry-body{padding:28px 20px 22px}
   html body .demo-entry-body h1{font-size:28px}
 }
-/* Administrator switch between the demo clients; reloads the portal for the chosen one. */
-html body .demo-entry-admin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 36px;border-top:1px solid var(--m-line);background:var(--m-page);font-size:13px;color:var(--m-ink)}
-html body .demo-entry-admin>span{font-weight:600}
-html body .demo-entry-admin small{display:block;font-weight:400;color:var(--m-muted)}
-html body .demo-entry-clients{display:flex;padding:3px;border:1px solid var(--m-line);border-radius:8px;background:var(--m-surface)}
-html body .demo-entry-clients button{padding:6px 14px;border:0;border-radius:6px;background:transparent;color:var(--m-muted);font:600 13px/1 var(--m-font);cursor:pointer}
-html body .demo-entry-clients button[aria-pressed="true"]{background:var(--m-deep);color:#fff;cursor:default}
-html body .demo-entry-clients button:hover:not([aria-pressed="true"]){color:var(--m-ink);background:var(--m-accent-soft)}
-html body .demo-entry-clients button:focus-visible{outline:2px solid var(--m-accent);outline-offset:2px}
-@media (max-width:520px){html body .demo-entry-admin{padding:12px 20px}}
+
+/* Platform look: white card on the grouped background, profiles as a grouped list with coloured avatars. */
+html body .demo-entry-card{max-width:480px;border:0;border-radius:28px;box-shadow:var(--m-shadow-raised)}
+html body .demo-entry-body{padding:32px 24px 28px}
+html body .demo-entry-body h1{padding:0;border-bottom:0;font-size:34px;font-weight:700;letter-spacing:-.02em}
+html body .demo-entry-body>p{margin:6px 0 20px;font-size:17px;color:var(--m-muted)}
+html body .demo-entry-list{overflow:hidden;border-radius:22px;background:var(--m-page)}
+html body .demo-entry-list button{margin:0;min-height:64px;padding:0 16px;border:0;border-radius:0;background:var(--m-page);position:relative}
+html body .demo-entry-list button+button::before{content:'';position:absolute;top:0;left:74px;right:0;border-top:.5px solid var(--u-separator)}
+html body .demo-entry-list button:hover{background:var(--u-fill)}
+html body .demo-entry-list button:nth-child(1) .demo-avatar{background:linear-gradient(160deg,#3aa0ff,#0062d6)}
+html body .demo-entry-list button:nth-child(2) .demo-avatar{background:linear-gradient(160deg,#ff9f4a,#e66f00)}
+html body .demo-entry-list button:nth-child(3) .demo-avatar{background:linear-gradient(160deg,#8b80ff,#4a3fd9)}
+html body .demo-entry-chevron{stroke:var(--m-line-strong)}
+html body .demo-entry-badge{border-radius:980px;background:var(--u-fill);color:var(--m-muted);font-size:13px;font-weight:600;padding:6px 12px}
+html body .demo-entry-landing{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-top:.5px solid var(--u-separator);background:var(--m-page);color:var(--u-link);font-size:17px;font-weight:500;text-decoration:none}
+html body .demo-entry-landing:hover{background:var(--u-fill)}

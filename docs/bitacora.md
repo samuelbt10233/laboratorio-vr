@@ -471,3 +471,10 @@ Formato:
 - Cielo: nubes como sprites (`createClouds` en `visual-kit.ts`); un primer intento con una segunda cúpula tapaba las casas y se descartó.
 - Luz de relleno fría desde el lado contrario al sol: el costado del camión a contraluz y la parte trasera del poste ya no salen negros.
 - Pendiente: figura de proporciones simples (no es un modelo realista); nubes sutiles; sin probar de nuevo P ni la electrónica tras estos cambios.
+
+## 2026-12-03 · Claude Code · Ancho de la clase en pantallas anchas
+- Qué: la columna de la clase estaba fija en 740 px y en pantallas anchas sobraba mucho espacio. Ahora `.class-wrap` crece con la ventana (68 % del ancho, entre 740 y 1560 px) desde 1100 px. Desde 1200 px, cada tema de la explicación pasa a dos columnas: título y texto a la izquierda, el esquema a la derecha, y el recuadro de la práctica a todo el ancho. El video se limita para que, con su cabecera, quepa en la altura de la ventana sin quedar tapado por la barra de páginas.
+- Póster del video: el título y el botón se desplazan a la pared vacía de la imagen para que no se pierdan sobre la planta.
+- Archivos: `src/essa-minimal.css` (bloques `@media (min-width:1100px)` y `1200px` al final, y las reglas `.has-poster`).
+- Validación: revisado a 1024, 1440, 1920 y 2560 px (video, explicación con y sin esquema, evaluación). Debajo de 1100 px nada cambia.
+- Pendiente: no se tocaron la página del laboratorio ni la del módulo; la barra flotante de páginas puede tapar el final de un tema largo hasta que se desplaza.

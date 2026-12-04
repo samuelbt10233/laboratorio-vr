@@ -1,5 +1,7 @@
 import { Color3, Color4, Curve3, DirectionalLight, DynamicTexture, GlowLayer, HemisphericLight, Material, Mesh, MeshBuilder, ParticleSystem, PBRMaterial, PointLight, Scene, ShadowGenerator, StandardMaterial, TransformNode, Vector3 } from '@babylonjs/core';
-import { createSky, lightFromSurroundings, pbr, surface } from '../visual-kit';
+import { buildLineTruck } from '../line-truck';
+import { buildLineman } from '../lineman';
+import { createClouds, createSky, lightFromSurroundings, pbr, surface } from '../visual-kit';
 import { ruleSteps, nextStep, type RuleAction, type RuleState } from './procedure';
 export type Target=RuleAction|'hint'|'reset';
 export interface PoleScene {floor:Mesh;sun:DirectionalLight;update(state:RuleState,message:string,hint:boolean,summary:string|null):void;arc():void;tick(seconds:number):void}
@@ -18,7 +20,10 @@ export function buildPoleScene(scene:Scene):PoleScene{
   sun.autoUpdateExtends=false;sun.orthoLeft=-17;sun.orthoRight=17;sun.orthoBottom=-9;sun.orthoTop=14;sun.shadowMinZ=1;sun.shadowMaxZ=70;
   const shadows=new ShadowGenerator(4096,sun);shadows.usePercentageCloserFiltering=true;shadows.filteringQuality=ShadowGenerator.QUALITY_HIGH;shadows.bias=.002;shadows.normalBias=.04;shadows.darkness=.25;
   new HemisphericLight('fill',new Vector3(0,1,-.3),scene).intensity=.12;
+  // Cool fill from the far side lifts the faces turned away from the sun (the truck's shadow side, the back of the pole) without flattening the shadows.
+  const fill=new DirectionalLight('fill sky',new Vector3(-.25,-.35,-.9).normalize(),scene);fill.intensity=1.1;fill.diffuse=hex('#bcd2ee');fill.specular=Color3.Black();
   const dome=createSky(scene,[{y:-1,color:'#6f7468'},{y:-.02,color:'#9a9c90'},{y:0,color:'#eadcc0'},{y:.12,color:'#cfdde4'},{y:.45,color:'#8fb9dc'},{y:1,color:'#4f87c4'}]);
+  createClouds(scene);
   const cast=<T extends Mesh>(mesh:T)=>{shadows.addShadowCaster(mesh);return mesh;};
   /** Physically based: `shine` (0 to 1) lowers the roughness; metals take `metal`. */
   const mat=(name:string,color:string,shine=0,metal=0)=>pbr(scene,name,color,{metal,rough:1-shine*1.3});
@@ -105,21 +110,10 @@ export function buildPoleScene(scene:Scene):PoleScene{
   const rod=cyl('ground rod',m.copper,.03,.4,.32,.2,POLE_Z-.3);
 
   // Line truck parked on the street, with an amber beacon.
-  const truck=new TransformNode('truck',scene);truck.parent=root;truck.position.set(6.5,0,11.2);
-  cast(box('truck bed',m.white,4.4,1.5,2.2,-.9,1.35,0,truck));cast(box('truck cab',m.white,1.8,1.7,2.2,2.2,1.45,0,truck));
-  box('truck chassis',m.dark,6.6,.35,1.7,.05,.62,0,truck);box('truck windscreen',m.glass,.05,.7,1.9,3.11,1.85,0,truck);box('truck side window',m.glass,1,.6,2.21,2.3,1.9,0,truck);
-  box('truck stripe',m.orange,6.25,.16,2.22,.2,1.0,0,truck);box('truck bumper',m.dark,.2,.3,2.2,3.15,.6,0,truck);
-  for(const z of [-.7,.7])box('headlight',mat('headlight','#f6f1da',.9),.05,.18,.4,3.12,1.0,z,truck);
-  for(const z of [-1.18,1.18])box('mirror',m.dark,.12,.35,.1,3.0,1.9,z,truck);
-  // Equipment lockers along the bed, with handles, and a rack on top.
-  for(const z of [-1.11,1.11])for(const x of [-2.6,-1.5,-.4,.7]){box('locker door',mat('locker','#d9dcda',.5),.95,.9,.03,x,1.3,z,truck);box('locker handle',m.steel,.25,.04,.04,x,1.38,z+Math.sign(z)*.04,truck);}
-  for(const x of [-2.9,-.9,1.1])box('rack bar',m.steel,.06,.06,2.2,x,2.12,0,truck);
-  for(const z of [-.7,.7])box('rack rail',m.steel,4.0,.05,.05,-.9,2.14,z,truck);
-  cast(box('boom base',m.steel,.6,.5,.6,-2.4,2.35,0,truck));const boom=box('boom',m.steel,3.6,.25,.3,-.7,2.65,0,truck);boom.rotation.z=-.05;
-  box('bucket',mat('bucket','#f0f0ea',.4),.8,.8,.8,1.3,2.85,0,truck);
-  for(const z of [-1.3,1.3]){box('outrigger',m.steel,.12,.12,.7,-1.6,.6,z*.85,truck);box('outrigger foot',m.dark,.4,.04,.4,-1.6,.05,z*1.3,truck);}
-  for(const x of [-2.3,1.9])for(const z of [-1,1]){const w=cyl('truck wheel',m.rubber,.95,.32,x,.48,z,truck);w.rotation.x=Math.PI/2;const hub=cyl('truck hub',m.steel,.5,.34,x,.48,z,truck);hub.rotation.x=Math.PI/2;}
-  const beaconMat=mat('beacon','#e8941e',.3);cyl('beacon',beaconMat,.22,.16,2.2,2.38,0,truck);
+  const lineTruck=buildLineTruck(scene,root,cast);lineTruck.root.position.set(6.5,0,11.2);const beaconMat=lineTruck.beacon;
+
+  // A lineman beside the pole, facing it, in full protective equipment: gives the scene scale and a person to train.
+  const lineman=buildLineman(scene,root,cast);lineman.position.set(-2.6,.02,5.1);lineman.rotation.y=Math.PI/2+.25;
 
   // Interactive elements on a tarp: each keeps its own materials so it can pulse as a hint or be marked as done.
   const hot:Partial<Record<RuleAction,Hotspot>>={};

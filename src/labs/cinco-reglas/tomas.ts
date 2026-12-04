@@ -9,6 +9,7 @@ export const shots:Shot[]=[
   {key:'4',name:'equipos',target:[.5,.18,3.7],alpha:Q+.62,beta:1.22,radius:3.4,fov:.85,focus:3.4,fStop:2.4},
   {key:'5',name:'arco',target:[0,9,6],alpha:Q+.6,beta:1.5,radius:6.5,fov:.85,focus:6.5,fStop:2.8},
   {key:'6',name:'camion',target:[4.6,1.5,11.2],alpha:Q+1.0,beta:1.4,radius:11.5,fov:.85,focus:11.5,fStop:3.5},
+  {key:'7',name:'liniero',target:[-2.6,1.15,5.1],alpha:Q+.05,beta:1.46,radius:3.4,fov:.8,focus:3.4,fStop:2.2},
 ];
 const ease=(t:number)=>t*t*(3-2*t);
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;

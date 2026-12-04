@@ -2,9 +2,9 @@ import { evaluationFor, grade, saveEvaluation } from './evaluaciones';
 /** Parts of a class page that the reading content does not provide: the video slot and the knowledge check. */
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,cls?:string,text?:string)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
 const PLAY='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 21v22l18-11z"/></svg>';
-/** A placeholder that marks where the topic video will go; nothing plays. */
+/** The topic video's poster: an instructor with the play button beside them. Nothing plays yet; the video is still in production. */
 export function renderVideo(host:HTMLElement,title:string){
-  const frame=el('div','class-video-frame');frame.setAttribute('role','img');frame.setAttribute('aria-label',`Espacio reservado para el video de «${title}»`);
+  const frame=el('div','class-video-frame has-poster');frame.setAttribute('role','img');frame.setAttribute('aria-label',`Vista previa del video de «${title}»: un instructor explica el tema`);
   frame.innerHTML=PLAY;frame.append(el('strong','',title),el('span','','Video del tema · en producción'));
   host.replaceChildren(frame);
 }

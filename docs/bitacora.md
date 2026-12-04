@@ -457,3 +457,29 @@ Formato:
 - Captura P: la primera captura salía negra (165 KB) porque el PNG se guardaba antes de que el cuadro a 4K estuviera listo. Ahora espera a que la escena esté lista y a cuatro cuadros; probado en el navegador integrado: 3840×2160, 16,5 MB, brillo medio normal, y el lienzo vuelve a su tamaño. Requiere que la pestaña esté visible.
 - Plano del camión: el primer encuadre quedaba tapado por el poste; ahora se ve de tres cuartos desde el lado opuesto.
 - Pendiente: modelos `.glb` CC0 solo si hace falta más detalle en los equipos; capturas finales para el brochure. No probado en Quest (la demo es solo PC).
+
+## 2026-12-03 · Claude Code · V1 nuevo diseño del camión
+- Qué: el camión de la calle pasa de cajas simples a un camión de brazo con canasta. Constructor propio `src/labs/line-truck.ts` (reutilizable por otros laboratorios), llamado desde `cinco-reglas/scene.ts`.
+- Diseño: cabina sobre el motor con parabrisas, ventanas, puertas con costuras y manijas, espejos, parrilla con listones, faros, defensa y placa; carrocería con ocho portones de equipo, franja naranja, rótulo «CUADRILLA 03», franjas reflectivas atrás y luces; ruedas con llanta, rin y tuercas (dobles atrás) y guardabarros; estabilizadores desplegados con base amarilla; torreta, brazo en dos tramos, cilindro hidráulico y canasta con borde naranja. El destello ámbar sigue pulsando.
+- Sin cambios en la lógica ni en las tomas. Sin marcas ni logotipos reales.
+- Validación: pruebas y build correctos; revisado en el navegador el plano 6 y desde el frente y el lado opuesto.
+- Pendiente: el lado a contraluz sale oscuro con la luz actual; la placa y las franjas traseras no se han visto de cerca.
+
+## 2026-12-03 · Claude Code · V1 liniero, cielo, luz de relleno y vista previa del video
+- Vista previa del video de la clase: el responsable dejó «Friendly Instructor in a Bright Office.png» en la carpeta de la Vicerrectoría de Investigación. Se convierte a `public/img/video-instructor.jpg` (1672×941, unos 150 KB) y `renderVideo` (`src/demo/class-page.ts`) la usa de póster: el instructor a la izquierda y el botón de reproducir con el título en la pared de la derecha (`.class-video-frame.has-poster` en `src/essa-minimal.css`, con ajuste para móvil). Sigue sin reproducir nada y conserva «Video del tema · en producción».
+- Liniero: `src/labs/lineman.ts`, figura estilizada con casco, gafas, chaleco con bandas reflectivas, arnés, cinturón, guantes y botas; apunta al poste y sostiene una lista de chequeo. Colocado junto al poste en Cinco reglas. Nuevo plano 7 («liniero»).
+- Cielo: nubes como sprites (`createClouds` en `visual-kit.ts`); un primer intento con una segunda cúpula tapaba las casas y se descartó.
+- Luz de relleno fría desde el lado contrario al sol: el costado del camión a contraluz y la parte trasera del poste ya no salen negros.
+- Pendiente: figura de proporciones simples (no es un modelo realista); nubes sutiles; sin probar de nuevo P ni la electrónica tras estos cambios.
+
+## 2026-12-03 · Claude Code · Ancho de la clase en pantallas anchas
+- Qué: la columna de la clase estaba fija en 740 px y en pantallas anchas sobraba mucho espacio. Ahora `.class-wrap` crece con la ventana (68 % del ancho, entre 740 y 1560 px) desde 1100 px. Desde 1200 px, cada tema de la explicación pasa a dos columnas: título y texto a la izquierda, el esquema a la derecha, y el recuadro de la práctica a todo el ancho. El video se limita para que, con su cabecera, quepa en la altura de la ventana sin quedar tapado por la barra de páginas.
+- Póster del video: el título y el botón se desplazan a la pared vacía de la imagen para que no se pierdan sobre la planta.
+- Archivos: `src/essa-minimal.css` (bloques `@media (min-width:1100px)` y `1200px` al final, y las reglas `.has-poster`).
+- Validación: revisado a 1024, 1440, 1920 y 2560 px (video, explicación con y sin esquema, evaluación). Debajo de 1100 px nada cambia.
+- Pendiente: no se tocaron la página del laboratorio ni la del módulo; la barra flotante de páginas puede tapar el final de un tema largo hasta que se desplaza.
+
+## 2026-12-03 · Claude Code · Póster del video más oscuro
+- Qué: a petición del responsable, la imagen del instructor lleva encima una capa negra uniforme al 20 % (`linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))` sobre la foto en `.class-video-frame.has-poster`, `src/essa-minimal.css`), como un rectángulo negro translúcido. Para que el pie del título siga leyéndose sobre la pared más oscura, pasa del gris suave al color de texto normal.
+- Validación: revisado en el navegador; pruebas y build correctos.
+- Pendiente: si se quiere más o menos oscuro, es el valor `.2` de esa regla.

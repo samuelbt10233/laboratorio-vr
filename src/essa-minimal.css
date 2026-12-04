@@ -289,6 +289,14 @@ html body .class-video-frame circle{fill:rgba(255,255,255,.12);stroke:rgba(255,2
 html body .class-video-frame path{fill:var(--m-signal)}
 html body .class-video-frame strong{font-size:20px;font-weight:600}
 html body .class-video-frame span{font-size:14px;color:rgba(255,255,255,.75)}
+/* The instructor stands on the left, so the play button and title sit on the quiet wall at the right. */
+html body .class-video-frame.has-poster{position:relative;overflow:hidden;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),#c9cacd url('/img/video-instructor.jpg') left center/cover no-repeat;color:var(--m-ink);align-items:center;justify-content:center;padding:24px 18% 24px 42%;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+html body .class-video-frame.has-poster svg{width:84px;height:84px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.18))}
+html body .class-video-frame.has-poster circle{fill:rgba(255,255,255,.82);stroke:rgba(29,29,31,.18)}
+html body .class-video-frame.has-poster path{fill:var(--m-accent)}
+html body .class-video-frame.has-poster strong{font-size:22px;color:var(--m-ink)}
+html body .class-video-frame.has-poster span{color:var(--m-text)}
+@media (max-width:640px){html body .class-video-frame.has-poster{padding:16px 12% 16px 40%}html body .class-video-frame.has-poster svg{width:56px;height:56px}html body .class-video-frame.has-poster strong{font-size:16px}}
 html body .class-outline{display:none}
 html body #study-sections{background:var(--m-surface);border:1px solid var(--m-line);border-radius:10px;padding:16px 40px 24px}
 html body .class-reading-section{padding:24px 0;margin:0;border-bottom:1px solid var(--m-line);scroll-margin-top:24px}
@@ -556,3 +564,19 @@ html body .hm-head h1{font-size:38px}
 }
 /* Module cards: as many columns as fit, one when narrow. */
 html body .modules-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+
+/* Wide screens: the class column grows with the window instead of staying at 740 px. Text keeps a readable measure and each topic's figure sits beside it; the video never grows taller than the viewport. */
+@media (min-width:1100px){
+html body .class-wrap{max-width:clamp(740px,68vw,1560px);padding:0 32px}
+html body .class-header #study-description{max-width:75ch}
+html body .class-video-frame{width:min(100%,max(640px,calc((100vh - 560px)*16/9)));margin-inline:auto}
+}
+@media (min-width:1200px){
+html body .class-reading-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start}
+html body .class-reading-section>.reading-number{grid-column:1;grid-row:1}
+html body .class-reading-section>h2{grid-column:1;grid-row:2}
+html body .class-reading-section>p{grid-column:1;grid-row:3;font-size:18px;max-width:64ch}
+html body .class-reading-section>figure{grid-column:2;grid-row:1 / span 3;margin:0}
+html body .class-reading-section>figure svg,html body .class-reading-section>figure img{max-width:none}
+html body .class-reading-section>aside,html body .class-reading-section>blockquote{grid-column:1 / -1;grid-row:4}
+}

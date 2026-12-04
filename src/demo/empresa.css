@@ -125,7 +125,7 @@ html body .in-lesson-copy strong{font-size:16px;font-weight:500}
 html body .in-lesson-copy .em-sub{font-size:13px}
 html body .em-list li:has(.in-lesson)+li::before{left:56px}
 /* Team lab mock-up */
-html body .eq-stage{display:flex;flex-direction:column;gap:18px;margin-top:18px;min-height:620px;padding:18px;border-radius:28px;background:#b9d0e6 url('/img/3d-distancias.png') center/cover;box-sizing:border-box}
+html body .eq-stage{display:flex;flex-direction:column;gap:18px;margin-top:18px;min-height:620px;padding:18px;border-radius:28px;background:#b9d0e6 url('/img/equipo-sesion.jpg') center/cover;box-sizing:border-box}
 html body .eq-glass{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:var(--u-glass-shadow);color:var(--m-ink)}
 html body .eq-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 html body .eq-left{display:flex;gap:10px;align-items:center}

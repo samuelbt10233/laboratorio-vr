@@ -483,3 +483,23 @@ Formato:
 - Qué: a petición del responsable, la imagen del instructor lleva encima una capa negra uniforme al 20 % (`linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))` sobre la foto en `.class-video-frame.has-poster`, `src/essa-minimal.css`), como un rectángulo negro translúcido. Para que el pie del título siga leyéndose sobre la pared más oscura, pasa del gris suave al color de texto normal.
 - Validación: revisado en el navegador; pruebas y build correctos.
 - Pendiente: si se quiere más o menos oscuro, es el valor `.2` de esa regla.
+
+## 2026-12-04 · Claude Code · Imágenes del 3D en la landing
+- Qué: a petición del responsable, la portada y la sección de prácticas en equipo de `/landing/`, y el fondo de «Laboratorio en equipo», usan capturas del 3D actual de «Cinco reglas» (el 3D todavía no es la versión final).
+- Archivos: `public/img/landing-portada.jpg` y `landing-equipo.jpg` (nuevos; se borran `3d-cortacircuitos.png` y `3d-distancias.png`), `landing/landing.css`, `src/demo/empresa.css`.
+- Cómo se tomaron: escena renderizada en Chrome sin ventana, sin etiquetas ni tablero de pasos, con un montaje temporal que no se versiona.
+- Validación: pruebas y build correctos; landing revisada a 1440 y 375 px y «Laboratorio en equipo» a 1440 px.
+- Pendiente: repetir las capturas con el 3D final. El camión dice «CUADRILLA 03» y los textos hablan de la cuadrilla 07. En «Laboratorio en equipo» la cabecera sale sobre una franja blanca (no lo causa este cambio).
+
+## 2026-12-04 · Claude Code · Avatares en las prácticas en equipo
+- Qué: a petición del responsable, la imagen de prácticas en equipo de la landing muestra tres avatares (Andrés con visor, Camila y Laura) con el color e iniciales de su tarjeta; las tarjetas pasan arriba para no taparlos. «Laboratorio en equipo» usa una versión ancha de la misma sesión.
+- Archivos: `public/img/landing-equipo.jpg`, `public/img/equipo-sesion.jpg` (nuevo), `landing/landing.css`, `landing/index.html` (texto alternativo), `src/demo/empresa.css`.
+- Cómo: los avatares reutilizan `buildLineman` en el montaje temporal de captura; los laboratorios no cambian.
+- Validación: pruebas y build correctos; landing revisada a 1440 y 375 px y «Laboratorio en equipo» a 1440 px.
+- Pendiente: «Laboratorio en equipo» no se revisó en móvil.
+
+## 2026-12-04 · Claude Code · Camión «CUADRILLA 07»
+- Qué: a petición del responsable, el camión pasa de «CUADRILLA 03» a «CUADRILLA 07», como el resto de la demo (resuelve el pendiente anotado arriba). El rótulo salía cortado: se reduce la letra y la placa queda por delante de las costuras de las puertas. Se repiten las tres capturas.
+- Archivos: `src/labs/line-truck.ts`, `public/img/landing-portada.jpg`, `landing-equipo.jpg`, `equipo-sesion.jpg`.
+- Validación: pruebas y build correctos; rótulo revisado en las capturas.
+- Pendiente: la franja blanca de la cabecera en «Laboratorio en equipo».

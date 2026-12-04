@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel del supervisor · estilo Apple</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap">
+<style>
+body{margin:0;background:#f2f2f7}
+a{color:#0066cc;text-decoration:none}
+.sf{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.glass{background:rgba(255,255,255,.66);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 32px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.95)}
+.side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:#1d1d1f;font-size:17px}
+.side a:hover{background:rgba(120,120,128,.1)}
+.cap{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px;font-weight:500}
+.cap-gray{background:rgba(120,120,128,.12);color:#1d1d1f}
+.seg{min-height:32px;padding:0 16px;border-radius:980px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:500;cursor:pointer;color:#1d1d1f}
+.card{background:#fff;border-radius:24px;padding:18px;box-sizing:border-box}
+</style>
+</helmet>
+
+<div class="sf" style="color: #1d1d1f; min-height: 1180px; display: flex; flex-wrap: wrap; padding: 10px; box-sizing: border-box">
+
+  <aside class="glass" style="flex: 1 1 260px; max-width: 300px; border-radius: 26px; padding: 14px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 12px">
+      <span style="width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(160deg, #3aa0ff, #0062d6); display: grid; place-items: center"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#fff"></path></svg></span>
+      <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.02em">Umbral Labs</span>
+    </div>
+    <nav class="side" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg>Inicio</a>
+      <a href="#" style="background: rgba(0,136,255,.12); color: #0066cc; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.8 3 6"></path></svg>Mi cuadrilla</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2"><circle cx="12" cy="9" r="6"></circle><path d="m9 14-2 8 5-3 5 3-2-8"></path></svg>Constancias</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M12 8v8M8 12h8"></path></svg>Clases de ESSA</a>
+    </nav>
+    <div style="font-size: 13px; font-weight: 600; color: #8e8e93; padding: 16px 12px 4px">Cuadrillas</div>
+    <nav class="side" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="#" style="font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #34c759"></span>Cuadrilla 07 · Redes</a>
+      <a href="#"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff8d28"></span>Cuadrilla 11 · Mantenimiento</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(160deg, #ffc76b, #ff8d28); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #fff">LG</span>
+      <div><div style="font-size: 15px; font-weight: 600">Laura Gómez</div><div style="font-size: 13px; color: #8e8e93">Preparado para ESSA</div></div>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 18px 36px 40px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+      <span style="font-size: 13px; font-weight: 600; color: #6e6e73; background: rgba(120,120,128,.12); border-radius: 980px; padding: 6px 12px">Datos de demostración</span>
+      <div style="display: flex; gap: 10px">
+        <a href="#" class="cap cap-gray">Exportar</a>
+        <a href="#" class="cap"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3"><path d="M12 4v16M4 12h16"></path></svg>Crear clase</a>
+      </div>
+    </div>
+
+    <div style="max-width: 1020px; margin: 0 auto">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 18px">
+        <div>
+          <div style="font-size: 15px; font-weight: 600; color: #6e6e73; text-transform: uppercase; letter-spacing: .02em">Cuadrilla 07 · 5 personas</div>
+          <h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">Mi cuadrilla</h1>
+        </div>
+        <div style="display: flex; background: rgba(120,120,128,.12); border-radius: 980px; padding: 3px">
+          <button type="button" class="seg">Semana</button>
+          <button type="button" class="seg" style="background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.1); font-weight: 600">Mes</button>
+          <button type="button" class="seg">Todo</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 22px">
+        <div class="card" style="display: flex; align-items: center; gap: 16px; min-height: 150px">
+          <svg width="88" height="88" viewBox="0 0 80 80" role="img" aria-label="3 de 5 con constancia"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(52,199,89,.18)" stroke-width="12"></circle><circle cx="40" cy="40" r="32" fill="none" stroke="#34c759" stroke-width="12" stroke-linecap="round" stroke-dasharray="120.6 201" transform="rotate(-90 40 40)"></circle></svg>
+          <div><div style="font-size: 15px; font-weight: 600; color: #248a3d">Con constancia</div><div style="font-size: 34px; font-weight: 700; letter-spacing: -0.03em">3<span style="font-size: 20px; color: #8e8e93">/5</span></div></div>
+        </div>
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 150px">
+          <div style="font-size: 15px; font-weight: 600; color: #0066cc">Intentos de práctica</div>
+          <div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 34px; font-weight: 700; letter-spacing: -0.03em">5</span><span style="font-size: 15px; color: #6e6e73">3 errores explicados</span></div>
+        </div>
+        <div class="card" style="background: linear-gradient(160deg, #ffb35c, #ff8d28); color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 150px">
+          <div style="display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#fff"></path></svg>Error más frecuente</div>
+          <div style="font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: #1d1d1f">Puesta a tierra antes de verificar la ausencia de tensión</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px; padding: 20px 22px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+          <div><div style="font-size: 13px; font-weight: 600; color: #6e6e73; text-transform: uppercase">Prácticas completadas</div><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em">22 <span style="font-size: 15px; font-weight: 500; color: #6e6e73">en 30 días</span></div></div>
+          <span style="font-size: 13px; font-weight: 600; color: #fff; background: #0088ff; border-radius: 980px; padding: 4px 10px">Revisión · 5 dic</span>
+        </div>
+        <div style="height: 150px; margin-top: 16px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 0.5px solid rgba(60,60,67,.29)">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+            <div style="flex: 1; height: {{b.h}}; background: {{b.c}}; border-radius: 4px 4px 1px 1px"></div>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #8e8e93; padding-top: 6px"><span>4 nov</span><span>18 nov</span><span>3 dic</span></div>
+      </div>
+
+      <h2 style="margin: 30px 0 8px 16px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Las cinco reglas de oro</h2>
+      <div style="background: #fff; border-radius: 24px; overflow: hidden">
+        <sc-for list="{{crew}}" as="p" hint-placeholder-count="5">
+          <a href="#" style="display: flex; align-items: center; gap: 14px; padding: 0 16px; color: #1d1d1f">
+            <span style="width: 40px; height: 40px; border-radius: 50%; background: {{p.av}}; color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 600; flex: none">{{p.ini}}</span>
+            <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: {{p.sep}}; flex-wrap: wrap">
+              <div style="flex: 1 1 200px"><div style="font-size: 17px; font-weight: 600">{{p.name}}</div><div style="font-size: 15px; color: #6e6e73">{{p.role}} · {{p.att}} intentos · {{p.err}} errores</div></div>
+              <div style="width: 160px; height: 6px; border-radius: 3px; background: rgba(120,120,128,.14)"><div style="height: 6px; border-radius: 3px; background: {{p.bc}}; width: {{p.pw}}"></div></div>
+              <span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 980px; background: {{p.bg}}; color: {{p.fc}}; min-width: 84px; text-align: center">{{p.cert}}</span>
+              <svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true" fill="none" stroke="#c7c7cc" stroke-width="2"><path d="m1.5 1.5 6 6-6 6"></path></svg>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <p style="font-size: 13px; color: #6e6e73; margin: 10px 16px 0">Personas ficticias; las constancias de ejemplo no acreditan competencias reales.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var v = [0,1,0,0,1,2,0,0,1,0,2,1,0,0,1,3,0,2,0,0,2,3,0,1,0,0,2,0,0,0];
+    var sep = '0.5px solid rgba(60,60,67,.2)';
+    var crew = [
+      { ini: 'AR', name: 'Andrés Rojas', role: 'Liniero', att: 1, err: 1, pw: '100%', cert: 'Vigente', av: '#5aa8ff' },
+      { ini: 'CT', name: 'Camila Torres', role: 'Liniera', att: 2, err: 0, pw: '100%', cert: 'Vigente', av: '#a78bfa' },
+      { ini: 'VD', name: 'Valentina Díaz', role: 'Liniera', att: 1, err: 0, pw: '100%', cert: 'Por vencer', av: '#00c3d0' },
+      { ini: 'JP', name: 'Julián Pérez', role: 'Auxiliar de redes', att: 1, err: 2, pw: '60%', cert: 'En curso', av: '#ff8d28' },
+      { ini: 'MC', name: 'Miguel Castro', role: 'Técnico de redes', att: 0, err: 0, pw: '0%', cert: 'Pendiente', av: '#8e8e93' }
+    ];
+    var style = {
+      'Vigente': ['rgba(52,199,89,.15)', '#248a3d', '#34c759'],
+      'Por vencer': ['rgba(255,141,40,.16)', '#c93400', '#34c759'],
+      'En curso': ['rgba(0,136,255,.12)', '#0066cc', '#0088ff'],
+      'Pendiente': ['rgba(120,120,128,.12)', '#6e6e73', '#8e8e93']
+    };
+    return {
+      bars: v.map(function (n, i) { return { h: Math.max(3, Math.round(n / 3 * 100)) + '%', c: i === 21 ? '#0088ff' : 'rgba(0,136,255,.28)' }; }),
+      crew: crew.map(function (p, i) {
+        var s = style[p.cert];
+        p.bg = s[0]; p.fc = s[1]; p.bc = s[2]; p.sep = i < crew.length - 1 ? sep : '0';
+        return p;
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

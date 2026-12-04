@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel de la empresa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap">
+<style>
+body{margin:0;background:#f2f2f7}
+a{color:#0066cc;text-decoration:none}
+.sf{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.glass{background:rgba(255,255,255,.66);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 32px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.95)}
+.side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:#1d1d1f;font-size:17px}
+.side a:hover{background:rgba(120,120,128,.1)}
+.si{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
+.cap{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px;font-weight:500}
+.cap-gray{background:rgba(120,120,128,.12);color:#1d1d1f}
+.card{background:#fff;border-radius:24px;padding:18px;box-sizing:border-box}
+.lbl{font-size:15px;font-weight:600}
+.big{font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.sub{font-size:13px;color:#6e6e73}
+</style>
+</helmet>
+
+<div class="sf" style="color: #1d1d1f; min-height: 1100px; display: flex; flex-wrap: wrap; padding: 10px; box-sizing: border-box">
+
+  <aside class="glass" style="flex: 1 1 260px; max-width: 300px; border-radius: 26px; padding: 14px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 12px">
+      <span style="width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(160deg, #3aa0ff, #0062d6); display: grid; place-items: center"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#fff"></path></svg></span>
+      <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.02em">Umbral Labs</span>
+    </div>
+    <nav class="side" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="#" style="background: rgba(0,136,255,.12); color: #0066cc; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>Resumen</a>
+      <a href="Multi-Competencias.dc.html"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2"><path d="M3 20h18M6 16V9M11 16V5M16 16v-4M21 16v-8"></path></svg>Competencias</a>
+    </nav>
+    <div style="font-size: 13px; font-weight: 600; color: #8e8e93; padding: 16px 12px 4px">Soluciones</div>
+    <nav class="side" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="#"><span class="si" style="background: #0088ff"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 8l9-4 9 4-9 4z"></path><path d="M7 10v4c0 1.7 2.2 3 5 3s5-1.3 5-3v-4"></path></svg></span>Capacitación</a>
+      <a href="Multi-Seleccion.dc.html"><span class="si" style="background: #34c759"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="10" cy="8" r="4"></circle><path d="M3 20c0-3.6 3-6 7-6M15 17l2 2 4-4"></path></svg></span>Selección</a>
+      <a href="#"><span class="si" style="background: #ff8d28"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M9 9h6M9 14h4"></path></svg></span>Pruebas técnicas</a>
+      <a href="Multi-Intro.dc.html"><span class="si" style="background: #00c0e8"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#fff"></path></svg></span>Introducción</a>
+      <a href="Multi-Equipo.dc.html"><span class="si" style="background: #6155f5"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="8" cy="9" r="3"></circle><circle cx="16" cy="9" r="3"></circle><path d="M2 20c0-3 2.7-5 6-5M22 20c0-3-2.7-5-6-5M9 20c0-2.4 1.3-4 3-4s3 1.6 3 4"></path></svg></span>En equipo<span style="margin-left: auto; font-size: 11px; font-weight: 600; color: #6e6e73; background: rgba(120,120,128,.12); border-radius: 980px; padding: 2px 7px">Pronto</span></a>
+    </nav>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px">
+      <span style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(160deg, #c9b8ff, #6155f5); display: grid; place-items: center; font-size: 14px; font-weight: 600; color: #fff">MS</span>
+      <div><div style="font-size: 15px; font-weight: 600">María Suárez</div><div style="font-size: 13px; color: #8e8e93">Desarrollo del talento · ESSA</div></div>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 18px 36px 40px; box-sizing: border-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+      <span style="font-size: 13px; font-weight: 600; color: #6e6e73; background: rgba(120,120,128,.12); border-radius: 980px; padding: 6px 12px">Datos de demostración</span>
+      <div style="display: flex; gap: 10px">
+        <a href="#" class="cap cap-gray">Informe para auditoría</a>
+        <a href="#" class="cap"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3"><path d="M12 4v16M4 12h16"></path></svg>Nuevo</a>
+      </div>
+    </div>
+
+    <div style="max-width: 1060px; margin: 0 auto">
+      <div style="margin-top: 18px">
+        <div style="font-size: 15px; font-weight: 600; color: #6e6e73; text-transform: uppercase; letter-spacing: .02em">ESSA · Diciembre 2026</div>
+        <h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">Resumen</h1>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 22px">
+        <a href="#" class="card" style="color: #1d1d1f; display: flex; flex-direction: column; gap: 14px; min-height: 176px">
+          <div style="display: flex; justify-content: space-between"><span class="lbl" style="color: #0066cc">Capacitación</span><span class="sub">Al día</span></div>
+          <div style="display: flex; align-items: center; gap: 14px">
+            <svg width="64" height="64" viewBox="0 0 80 80" role="img" aria-label="84 por ciento al día"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(0,136,255,.16)" stroke-width="12"></circle><circle cx="40" cy="40" r="32" fill="none" stroke="#0088ff" stroke-width="12" stroke-linecap="round" stroke-dasharray="168.8 201" transform="rotate(-90 40 40)"></circle></svg>
+            <div><div class="big">126</div><div class="sub">de 150 personas</div></div>
+          </div>
+          <div class="sub" style="margin-top: auto">18 inducciones de personal nuevo en curso</div>
+        </a>
+        <a href="Multi-Seleccion.dc.html" class="card" style="color: #1d1d1f; display: flex; flex-direction: column; gap: 14px; min-height: 176px">
+          <div style="display: flex; justify-content: space-between"><span class="lbl" style="color: #248a3d">Selección</span><span class="sub">2 vacantes</span></div>
+          <div><div class="big">14</div><div class="sub">candidatos en prueba práctica</div></div>
+          <div style="display: flex; gap: 4px; margin-top: auto" aria-hidden="true">
+            <span style="flex: 5; height: 8px; border-radius: 4px; background: #34c759"></span><span style="flex: 6; height: 8px; border-radius: 4px; background: rgba(52,199,89,.45)"></span><span style="flex: 3; height: 8px; border-radius: 4px; background: rgba(120,120,128,.2)"></span>
+          </div>
+        </a>
+        <a href="#" class="card" style="color: #1d1d1f; display: flex; flex-direction: column; gap: 14px; min-height: 176px">
+          <div style="display: flex; justify-content: space-between"><span class="lbl" style="color: #c93400">Pruebas técnicas</span><span class="sub">Ronda 15 dic</span></div>
+          <div><div class="big">38</div><div class="sub">personas por evaluar</div></div>
+          <div class="sub" style="margin-top: auto">Maniobra, puesta a tierra y trabajo en alturas</div>
+        </a>
+        <a href="Multi-Intro.dc.html" class="card" style="color: #1d1d1f; display: flex; flex-direction: column; gap: 14px; min-height: 176px">
+          <div style="display: flex; justify-content: space-between"><span class="lbl" style="color: #0070a0">Introducción</span><span class="sub">No técnicos</span></div>
+          <div><div class="big">24</div><div class="sub">personas de áreas administrativas</div></div>
+          <div class="sub" style="margin-top: auto">Atención al usuario, compras y gestión humana</div>
+        </a>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px">
+        <section class="card" style="flex: 1 1 480px; min-width: 0; padding: 0; overflow: hidden">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 18px 6px">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Alertas tempranas</h2>
+            <a href="Multi-Competencias.dc.html" style="font-size: 15px">Ver mapa ›</a>
+          </div>
+          <p class="sub" style="margin: 0 18px 8px; font-size: 15px">Brechas que conviene cerrar antes de la próxima intervención.</p>
+          <sc-for list="{{alerts}}" as="a" hint-placeholder-count="4">
+            <a href="Multi-Competencias.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 0 18px; color: #1d1d1f">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: {{a.c}}; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17v.5"></path></svg></span>
+              <div style="flex: 1; min-width: 0; padding: 12px 0; border-bottom: {{a.sep}}">
+                <div style="font-size: 17px; font-weight: 600">{{a.t}}</div>
+                <div style="font-size: 15px; color: #6e6e73">{{a.who}}</div>
+              </div>
+              <span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 980px; background: {{a.bg}}; color: {{a.fc}}; white-space: nowrap">{{a.act}}</span>
+            </a>
+          </sc-for>
+        </section>
+
+        <section class="card" style="flex: 1 1 340px; min-width: 0">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Práctica a toda hora</h2>
+          <p class="sub" style="margin: 4px 0 0; font-size: 15px">Sesiones por hora del día, últimos 30 días.</p>
+          <div style="height: 150px; display: flex; align-items: flex-end; gap: 3px; margin-top: 20px; border-bottom: 0.5px solid rgba(60,60,67,.29)">
+            <sc-for list="{{hours}}" as="h" hint-placeholder-count="24"><div style="flex: 1; height: {{h.h}}; background: {{h.c}}; border-radius: 3px 3px 1px 1px"></div></sc-for>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #8e8e93; padding-top: 6px"><span>00 h</span><span>06 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+          <div style="display: flex; gap: 10px; margin-top: 18px">
+            <div style="flex: 1; background: #f2f2f7; border-radius: 16px; padding: 12px"><div class="sub">Fuera del horario laboral</div><div style="font-size: 22px; font-weight: 700">31 %</div></div>
+            <div style="flex: 1; background: #f2f2f7; border-radius: 16px; padding: 12px"><div class="sub">Desde gafas VR</div><div style="font-size: 22px; font-weight: 700">22 %</div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var v = [2,1,1,0,1,3,8,14,18,16,15,13,9,12,15,17,14,11,9,10,8,6,4,3];
+    var sep = '0.5px solid rgba(60,60,67,.2)';
+    var alerts = [
+      { t: 'Distancias mínimas de seguridad', who: 'Cuadrilla 07 · 3 de 5 personas', act: 'Reentrenar', c: '#ff383c', bg: 'rgba(255,56,60,.12)', fc: '#c41e22' },
+      { t: 'Verificación de ausencia de tensión', who: 'Julián Pérez · 2 errores seguidos', act: 'Reentrenar', c: '#ff8d28', bg: 'rgba(255,141,40,.16)', fc: '#c93400' },
+      { t: 'Inspección de guantes dieléctricos', who: 'Cuadrilla 11 · constancias por vencer', act: 'Programar', c: '#ffcc00', bg: 'rgba(255,204,0,.2)', fc: '#8a6d00' },
+      { t: 'Trabajo en alturas', who: '6 personas nuevas sin práctica', act: 'Asignar', c: '#0088ff', bg: 'rgba(0,136,255,.12)', fc: '#0066cc' }
+    ];
+    return {
+      hours: v.map(function (n, i) { var out = i < 7 || i > 17; return { h: Math.max(3, Math.round(n / 18 * 100)) + '%', c: out ? '#6155f5' : 'rgba(0,136,255,.35)' }; }),
+      alerts: alerts.map(function (a, i) { a.sep = i < alerts.length - 1 ? sep : '0'; return a; })
+    };
+  }
+}
+</script>
+</body>
+</html>

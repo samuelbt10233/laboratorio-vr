@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Laboratorio en equipo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+a{color:#0066cc;text-decoration:none}
+.sf{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.95)}
+.cap{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px;font-weight:500}
+.round{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
+</style>
+</helmet>
+
+<div class="sf" style="position: relative; min-height: 900px; color: #1d1d1f; background: #b9d0e6 url('/_blob/4140c6a8f637364c3cf3f93411422d28') center/cover; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+
+  <header style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+    <div style="display: flex; gap: 10px; align-items: center">
+      <a href="Multi-Panel.dc.html" class="glass" aria-label="Salir de la sesión" style="width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center">
+        <svg width="10" height="17" viewBox="0 0 10 17" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2.4"><path d="M8.5 1.5 2 8.5l6.5 7"></path></svg>
+      </a>
+      <div class="glass" style="border-radius: 980px; padding: 6px 18px; display: flex; flex-direction: column; justify-content: center">
+        <div style="font-size: 15px; font-weight: 600">Trabajo en canasta con observador</div>
+        <div style="font-size: 12px; color: #3c3c43">Sesión en equipo · Cuadrilla 07 · 12:40</div>
+      </div>
+    </div>
+    <span class="glass" style="border-radius: 980px; padding: 8px 14px; font-size: 13px; font-weight: 600">Concepto · Próximamente</span>
+  </header>
+
+  <div style="flex: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap">
+    <section class="glass" style="border-radius: 28px; padding: 16px; width: 330px; max-width: 100%; box-sizing: border-box">
+      <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; padding: 0 4px">En la sesión</div>
+      <sc-for list="{{team}}" as="m" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: {{m.sep}}">
+          <span style="width: 44px; height: 44px; border-radius: 50%; background: {{m.av}}; color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 600; flex: none; box-shadow: {{m.ring}}">{{m.ini}}</span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 16px; font-weight: 600">{{m.name}}</div>
+            <div style="font-size: 13px; color: #3c3c43">{{m.role}}</div>
+            <div style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #3c3c43; margin-top: 2px">
+              <sc-if value="{{m.vr}}" hint-placeholder-val="{{ true }}"><svg width="16" height="10" viewBox="0 0 24 14" aria-hidden="true" fill="none" stroke="#3c3c43" stroke-width="2.2"><rect x="1" y="1" width="22" height="12" rx="6"></rect></svg></sc-if>
+              <sc-if value="{{m.pc}}" hint-placeholder-val="{{ false }}"><svg width="14" height="12" viewBox="0 0 24 20" aria-hidden="true" fill="none" stroke="#3c3c43" stroke-width="2.2"><rect x="2" y="2" width="20" height="12" rx="2"></rect><path d="M8 18h8"></path></svg></sc-if>
+              {{m.dev}}
+            </div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="{{m.micLabel}}" fill="none" stroke="{{m.mic}}" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </div>
+      </sc-for>
+    </section>
+
+    <section class="glass" style="border-radius: 28px; padding: 18px; width: 360px; max-width: 100%; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Maniobra en equipo</span><span style="font-size: 15px; color: #3c3c43">3 de 6</span></div>
+      <ol style="list-style: none; padding: 0; margin: 12px 0 0">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+          <li style="display: flex; gap: 12px; align-items: center; min-height: 46px">
+            <span style="width: 24px; height: 24px; border-radius: 50%; background: {{s.c}}; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none">{{s.n}}</span>
+            <span style="flex: 1; font-size: 15px; font-weight: {{s.w}}">{{s.t}}</span>
+            <span style="width: 26px; height: 26px; border-radius: 50%; background: {{s.av}}; color: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 600">{{s.who}}</span>
+          </li>
+        </sc-for>
+      </ol>
+      <div style="margin-top: 10px; background: rgba(0,136,255,.12); border-radius: 16px; padding: 12px; font-size: 14px; line-height: 1.4; color: #1d1d1f"><b style="color: #0066cc">Camila</b> confirma por voz la verificación antes de que Andrés instale la puesta a tierra.</div>
+    </section>
+  </div>
+
+  <nav class="glass" aria-label="Controles de la sesión" style="align-self: center; display: flex; gap: 10px; align-items: center; border-radius: 40px; padding: 8px">
+    <button type="button" class="round" aria-label="Silenciar micrófono" style="background: rgba(255,255,255,.75)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+    <button type="button" class="round" aria-label="Señalar un punto" style="background: rgba(255,255,255,.75)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1d1d1f" stroke-width="2"><path d="M5 3l14 7-6 2-2 6z"></path></svg></button>
+    <button type="button" class="round" aria-label="Pausar para todos" style="background: rgba(255,255,255,.75)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="#1d1d1f"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></button>
+    <a href="Multi-Panel.dc.html" class="cap" style="background: #ff383c">Terminar sesión</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var sep = '0.5px solid rgba(60,60,67,.2)';
+    var team = [
+      { ini: 'AR', name: 'Andrés Rojas', role: 'Operador en la canasta', dev: 'Meta Quest · Bucaramanga', av: '#5aa8ff', vr: true, pc: false, mic: '#34c759', micLabel: 'Hablando', ring: '0 0 0 3px #34c759' },
+      { ini: 'CT', name: 'Camila Torres', role: 'Verificadora en tierra', dev: 'Computador · Barrancabermeja', av: '#a78bfa', vr: false, pc: true, mic: '#3c3c43', micLabel: 'Micrófono activo', ring: 'none' },
+      { ini: 'LG', name: 'Laura Gómez', role: 'Supervisora y observadora', dev: 'Computador · Oficina central', av: '#ff8d28', vr: false, pc: true, mic: '#3c3c43', micLabel: 'Micrófono activo', ring: 'none' }
+    ];
+    var who = { AR: '#5aa8ff', CT: '#a78bfa', LG: '#ff8d28' };
+    var steps = [
+      ['Revisión del EPP de todos', 'LG', 2], ['Delimitar la zona', 'CT', 2], ['Verificar ausencia de tensión', 'CT', 1],
+      ['Puesta a tierra', 'AR', 0], ['Maniobra desde la canasta', 'AR', 0], ['Cierre y liberación', 'LG', 0]
+    ];
+    return {
+      team: team.map(function (m, i) { m.sep = i < team.length - 1 ? sep : '0'; return m; }),
+      steps: steps.map(function (s, i) {
+        return { t: s[0], who: s[1], av: who[s[1]], n: s[2] === 2 ? '✓' : String(i + 1),
+          c: s[2] === 2 ? '#34c759' : s[2] === 1 ? '#0088ff' : 'rgba(120,120,128,.4)', w: s[2] === 1 ? 600 : 500 };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

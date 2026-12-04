@@ -457,3 +457,9 @@ Formato:
 - Captura P: la primera captura salía negra (165 KB) porque el PNG se guardaba antes de que el cuadro a 4K estuviera listo. Ahora espera a que la escena esté lista y a cuatro cuadros; probado en el navegador integrado: 3840×2160, 16,5 MB, brillo medio normal, y el lienzo vuelve a su tamaño. Requiere que la pestaña esté visible.
 - Plano del camión: el primer encuadre quedaba tapado por el poste; ahora se ve de tres cuartos desde el lado opuesto.
 - Pendiente: modelos `.glb` CC0 solo si hace falta más detalle en los equipos; capturas finales para el brochure. No probado en Quest (la demo es solo PC).
+
+## 2026-12-04 · Claude Code · Guía de diseño y mockups en Git
+- Qué: se versiona `docs/diseno/` (guía de implementación y 12 mockups), que solo existía en el equipo del responsable.
+- Por qué: el CSS de `main` ya cita la guía.
+- Validación: solo documentación; copia sin cambios de los archivos locales.
+- Pendiente: la guía todavía dice que estos archivos no están en Git y cita `docs/arquitectura.html` y `comercial/`, que siguen sin versionar.

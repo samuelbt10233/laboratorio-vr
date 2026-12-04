@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Selección de personal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap">
+<style>
+body{margin:0;background:#f2f2f7}
+a{color:#0066cc;text-decoration:none}
+.sf{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.glass{background:rgba(255,255,255,.7);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.95)}
+.cap{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px;font-weight:500}
+.cap-gray{background:rgba(120,120,128,.12);color:#1d1d1f}
+.card{background:#fff;border-radius:24px;padding:20px;box-sizing:border-box}
+.k{font-size:13px;font-weight:600;color:#6e6e73;text-transform:uppercase;letter-spacing:.02em}
+</style>
+</helmet>
+
+<div class="sf" style="color: #1d1d1f; min-height: 1150px; padding: 16px 28px 40px; box-sizing: border-box">
+  <header style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+    <a href="Multi-Panel.dc.html" class="glass" style="display: flex; align-items: center; gap: 6px; border-radius: 980px; min-height: 44px; padding: 0 16px 0 12px; font-size: 17px">
+      <svg width="10" height="17" viewBox="0 0 10 17" aria-hidden="true" fill="none" stroke="#0088ff" stroke-width="2.4"><path d="M8.5 1.5 2 8.5l6.5 7"></path></svg>Selección
+    </a>
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+      <span style="font-size: 13px; font-weight: 600; color: #6e6e73; background: rgba(120,120,128,.12); border-radius: 980px; padding: 6px 12px">Datos de demostración · candidatos ficticios</span>
+      <a href="#" class="cap">Invitar candidatos</a>
+    </div>
+  </header>
+
+  <div style="max-width: 1240px; margin: 0 auto">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 20px">
+      <div>
+        <div class="k" style="font-size: 15px">Vacante · Bucaramanga · cierra 19 dic</div>
+        <h1 style="margin: 2px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">Liniero de redes de distribución</h1>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <sc-for list="{{stages}}" as="s" hint-placeholder-count="4">
+          <span style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 980px; background: {{s.bg}}; color: {{s.fc}}; font-size: 14px; font-weight: 600">{{s.t}}<span style="font-size: 13px; opacity: .8">{{s.n}}</span></span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 22px; align-items: flex-start">
+
+      <section style="flex: 1 1 360px; min-width: 0">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 0 16px 8px"><h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Prueba práctica</h2><span style="font-size: 13px; color: #6e6e73">Maniobra de cortacircuitos</span></div>
+        <div style="background: #fff; border-radius: 24px; overflow: hidden">
+          <sc-for list="{{cands}}" as="c" hint-placeholder-count="6">
+            <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #1d1d1f; background: {{c.bg}}">
+              <span style="width: 40px; height: 40px; border-radius: 50%; background: {{c.av}}; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none">{{c.ini}}</span>
+              <div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: {{c.sep}}">
+                <div style="flex: 1"><div style="font-size: 17px; font-weight: 600">{{c.name}}</div><div style="font-size: 13px; color: #6e6e73">{{c.exp}}</div></div>
+                <div style="text-align: right"><div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: {{c.sc}}">{{c.score}}</div><div style="font-size: 12px; color: #6e6e73">{{c.state}}</div></div>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="flex: 2 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 52px; height: 52px; border-radius: 50%; background: #34c759; color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 600">PR</span>
+              <div><div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Paola Rincón</div><div style="font-size: 15px; color: #6e6e73">6 años en redes aéreas · técnica en electricidad</div></div>
+            </div>
+            <div style="display: flex; gap: 8px"><a href="#" class="cap cap-gray">Comparar</a><a href="#" class="cap">Pasar a entrevista</a></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px">
+            <div style="background: #f2f2f7; border-radius: 16px; padding: 12px"><div style="font-size: 13px; color: #6e6e73">Puntaje práctico</div><div style="font-size: 26px; font-weight: 700; color: #248a3d">92</div></div>
+            <div style="background: #f2f2f7; border-radius: 16px; padding: 12px"><div style="font-size: 13px; color: #6e6e73">Examen teórico</div><div style="font-size: 26px; font-weight: 700">78</div></div>
+            <div style="background: #f2f2f7; border-radius: 16px; padding: 12px"><div style="font-size: 13px; color: #6e6e73">Tiempo</div><div style="font-size: 26px; font-weight: 700">9:15 <span style="font-size: 15px; color: #6e6e73">min</span></div></div>
+            <div style="background: #f2f2f7; border-radius: 16px; padding: 12px"><div style="font-size: 13px; color: #6e6e73">Errores críticos</div><div style="font-size: 26px; font-weight: 700">0</div></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <div class="card" style="flex: 1 1 280px; min-width: 0">
+            <div class="k">Por competencia</div>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
+              <sc-for list="{{skills}}" as="s" hint-placeholder-count="5">
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 500">{{s.t}}</span><span style="font-weight: 600; color: #3c3c43">{{s.v}}</span></div>
+                  <div style="height: 8px; border-radius: 4px; background: rgba(120,120,128,.14); margin-top: 6px; position: relative"><div style="height: 8px; border-radius: 4px; background: {{s.c}}; width: {{s.w}}"></div><span style="position: absolute; top: -3px; left: {{s.avg}}; width: 2px; height: 14px; background: #1d1d1f; border-radius: 1px"></span></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size: 12px; color: #6e6e73; margin-top: 12px">La marca negra es el promedio de los candidatos de esta vacante.</div>
+          </div>
+
+          <div class="card" style="flex: 1 1 300px; min-width: 0">
+            <div class="k">Lo que vio la prueba</div>
+            <ol style="list-style: none; margin: 14px 0 0; padding: 0">
+              <sc-for list="{{log}}" as="l" hint-placeholder-count="6">
+                <li style="display: flex; gap: 12px">
+                  <div style="display: flex; flex-direction: column; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{l.c}}; margin-top: 4px"></span><span style="flex: 1; width: 2px; background: rgba(120,120,128,.2); min-height: 14px"></span></div>
+                  <div style="padding-bottom: 12px; flex: 1"><div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600">{{l.t}}</span><span style="font-size: 13px; color: #6e6e73">{{l.time}}</span></div><div style="font-size: 13px; color: #6e6e73; line-height: 1.35">{{l.d}}</div></div>
+                </li>
+              </sc-for>
+            </ol>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: #6e6e73; margin: 0 16px">La prueba aporta evidencia; la decisión de contratación la toma el equipo de selección.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var sep = '0.5px solid rgba(60,60,67,.2)';
+    var cands = [
+      { ini: 'PR', name: 'Paola Rincón', exp: '6 años · redes aéreas', score: '92', state: 'Recomendada', av: '#34c759' },
+      { ini: 'DM', name: 'Daniel Mejía', exp: '4 años · mantenimiento', score: '87', state: 'Recomendado', av: '#5aa8ff' },
+      { ini: 'LO', name: 'Luisa Ortega', exp: '2 años · subestaciones', score: '74', state: 'Revisar', av: '#a78bfa' },
+      { ini: 'KA', name: 'Kevin Ardila', exp: '8 años · redes aéreas', score: '61', state: '1 error crítico', av: '#ff8d28' },
+      { ini: 'JP', name: 'Jorge Patiño', exp: 'Recién egresado', score: '58', state: 'Revisar', av: '#00c3d0' },
+      { ini: 'AN', name: 'Ana Niño', exp: '3 años · alumbrado', score: '—', state: 'Prueba pendiente', av: '#8e8e93' }
+    ];
+    return {
+      stages: [
+        { t: 'Postulados', n: '14', bg: 'rgba(120,120,128,.12)', fc: '#1d1d1f' },
+        { t: 'Prueba práctica', n: '9', bg: '#0071e3', fc: '#fff' },
+        { t: 'Entrevista', n: '3', bg: 'rgba(120,120,128,.12)', fc: '#1d1d1f' },
+        { t: 'Oferta', n: '1', bg: 'rgba(120,120,128,.12)', fc: '#1d1d1f' }
+      ],
+      cands: cands.map(function (c, i) {
+        var s = parseInt(c.score, 10);
+        c.sc = isNaN(s) ? '#8e8e93' : s >= 85 ? '#248a3d' : s >= 70 ? '#1d1d1f' : '#c93400';
+        c.bg = i === 0 ? 'rgba(0,136,255,.08)' : 'transparent';
+        c.sep = i < cands.length - 1 ? sep : '0';
+        return c;
+      }),
+      skills: [
+        { t: 'Orden del procedimiento', v: 95, avg: '72%' },
+        { t: 'Verificación de tensión', v: 100, avg: '68%' },
+        { t: 'Uso de la pértiga', v: 88, avg: '70%' },
+        { t: 'Uso del EPP', v: 90, avg: '80%' },
+        { t: 'Gestión del tiempo', v: 82, avg: '75%' }
+      ].map(function (s) { s.w = s.v + '%'; s.c = s.v >= 85 ? '#34c759' : '#ffcc00'; return s; }),
+      log: [
+        { t: 'Inspeccionó guantes y casco', time: '0:42', d: 'Detectó y descartó un guante con fisura.', c: '#34c759' },
+        { t: 'Delimitó la zona de trabajo', time: '1:30', d: 'Conos y señalización antes de acercarse al poste.', c: '#34c759' },
+        { t: 'Verificó ausencia de tensión', time: '3:05', d: 'Probó el detector antes y después de medir.', c: '#34c759' },
+        { t: 'Dudó con la pértiga', time: '5:20', d: 'Corrigió el ángulo sin cometer error.', c: '#ffcc00' },
+        { t: 'Completó la maniobra', time: '9:15', d: 'Sin errores críticos.', c: '#0088ff' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

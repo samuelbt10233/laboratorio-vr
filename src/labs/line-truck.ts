@@ -53,8 +53,8 @@ export function buildLineTruck(scene:Scene,parent:TransformNode,cast:(mesh:Mesh)
   }
   box('body stripe',M.orange,6.75,.17,2.23,-.1,1.12,0);
   box('rack bed',M.dark,4.2,.05,1.7,-1.45,2.25,0);for(const x of [-3.2,-2.1,-1.0,.1])box('rack bar',M.steel,.05,.18,1.86,x,2.35,0);for(const z of [-.9,.9])box('rack rail',M.steel,4.2,.04,.04,-1.45,2.44,z);
-  sign('unit number',1.4,.34,-1.45,1.52,1.115,Math.PI,(ctx,px,py)=>{ctx.fillStyle='#16191a';ctx.font=`bold ${py*.62}px sans-serif`;ctx.textAlign='center';ctx.fillText('CUADRILLA 03',px/2,py*.72);});
-  sign('unit number',1.4,.34,-1.45,1.52,-1.115,0,(ctx,px,py)=>{ctx.fillStyle='#16191a';ctx.font=`bold ${py*.62}px sans-serif`;ctx.textAlign='center';ctx.fillText('CUADRILLA 03',px/2,py*.72);});
+  sign('unit number',1.4,.34,-1.45,1.52,1.128,Math.PI,(ctx,px,py)=>{ctx.fillStyle='#16191a';ctx.font=`bold ${py*.5}px sans-serif`;ctx.textAlign='center';ctx.fillText('CUADRILLA 07',px/2,py*.68);});
+  sign('unit number',1.4,.34,-1.45,1.52,-1.128,0,(ctx,px,py)=>{ctx.fillStyle='#16191a';ctx.font=`bold ${py*.5}px sans-serif`;ctx.textAlign='center';ctx.fillText('CUADRILLA 07',px/2,py*.68);});
   // Rear: tail lamps, reflective chevrons, bumper and the amber beacon on the body.
   for(const z of [-.9,.9]){box('tail lamp',M.red,.04,.22,.3,-3.72,1.0,z);box('rear indicator',amber,.04,.14,.3,-3.72,1.28,z);}
   box('rear bumper',M.steel,.2,.2,2.3,-3.8,.72,0);
